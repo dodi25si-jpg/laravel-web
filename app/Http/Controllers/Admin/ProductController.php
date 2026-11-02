@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class ProductController extends Controller
 {
@@ -70,6 +71,12 @@ class ProductController extends Controller
     public function destroy(string $id)
     {
         $product = Product::findOrFail($id);
+
+        if (DB::table('orders')->where('product_id', $product->product_id)->exists()) {
+            return redirect()->route('product.index')
+                ->with('error', 'Produk tidak bisa dihapus karena sudah dipakai di data pesanan.');
+        }
+
         $product->delete();
 
         return redirect()->route('product.index')->with('success', 'Data berhasil dihapus');

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Customer;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class CustomerController extends Controller
 {
@@ -75,6 +76,12 @@ class CustomerController extends Controller
     public function destroy(string $id)
     {
         $customer = Customer::findOrFail($id);
+
+        if (DB::table('orders')->where('customer_id', $customer->customer_id)->exists()) {
+            return redirect()->route('customer.index')
+                ->with('error', 'Customer tidak bisa dihapus karena masih punya data pesanan.');
+        }
+
         $customer->delete();
 
         return redirect()->route('customer.index')->with('success', 'Data berhasil dihapus');

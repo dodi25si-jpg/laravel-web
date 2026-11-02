@@ -113,4 +113,10 @@
       </div>
     </div>
   </section>
+
+  {{-- Partial view: data dari CRUD Pesanan (Query Builder) --}}
+  @include('guest.partials._order-list', ['dataOrder' => $dataOrder])
+
+  {{-- Partial view: data dari CRUD Ulasan (Eloquent) --}}
+  @include('guest.partials._review-list', ['dataReview' => $dataReview])
 @endsection

@@ -17,4 +17,10 @@ class Customer extends Model
         'email',
         'phone',
     ];
+
+    // 1 customer bisa menulis banyak ulasan (one-to-many)
+    public function reviews()
+    {
+        return $this->hasMany(Review::class, 'customer_id', 'customer_id');
+    }
 }

@@ -1,4 +1,7 @@
 @extends('layouts.admin.app')
+@section('title', 'Data Produk')
+@section('page-title', 'Manajemen Produk')
+@section('page-subtitle', 'Kelola menu dan stok produk kantin kamu.')
 @section('page-action')
   <a href="{{ route('product.create') }}" class="btn btn-primary rounded-pill px-4">
     <i class="bi bi-plus-lg me-1"></i> Tambah Produk

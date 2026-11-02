@@ -36,6 +36,20 @@
           </a>
         </li>
         <li class="sidebar-menu-item">
+          <a href="{{ route('order.index') }}"
+            class="sidebar-menu-link {{ request()->routeIs('order.*') ? 'active' : '' }}" title="Data Pesanan">
+            <i class="bi bi-receipt"></i>
+            <span>Data Pesanan</span>
+          </a>
+        </li>
+        <li class="sidebar-menu-item">
+          <a href="{{ route('review.index') }}"
+            class="sidebar-menu-link {{ request()->routeIs('review.*') ? 'active' : '' }}" title="Data Ulasan">
+            <i class="bi bi-star-fill"></i>
+            <span>Data Ulasan</span>
+          </a>
+        </li>
+        <li class="sidebar-menu-item">
           <a href="{{ route('user.index') }}"
             class="sidebar-menu-link {{ request()->routeIs('user.*') ? 'active' : '' }}" title="Data User">
             <i class="bi bi-people-fill"></i>

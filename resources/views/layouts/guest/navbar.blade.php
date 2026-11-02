@@ -16,6 +16,12 @@
           <a class="nav-link nav-link-custom {{ request()->is('/') ? 'active' : '' }}" href="{{ url('/') }}">Home</a>
         </li>
         <li class="nav-item">
+          <a class="nav-link nav-link-custom" href="{{ url('/') }}#pesanan">Pesanan</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link nav-link-custom" href="{{ url('/') }}#ulasan">Ulasan</a>
+        </li>
+        <li class="nav-item">
           <a class="nav-link nav-link-custom {{ request()->is('auth') ? 'active' : '' }}" href="{{ url('/auth') }}">Login</a>
         </li>
         <li class="nav-item">

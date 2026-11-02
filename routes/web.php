@@ -9,6 +9,8 @@ use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\OrderController;
+use App\Http\Controllers\Admin\ReviewController;
 
 // Route untuk menampilkan halaman utama/form (GET)
 Route::get('/home', function () {
@@ -36,9 +38,10 @@ Route::get('/mahasiswa/{profil}', function ( $profil) {
     } else if($profil== 'profil'){
         return view('halaman-mahasiswa-profil');
     }
+
+    abort(404);
 });
 
-Route::post('question/store', [QuestionController::class, 'store'])->name('question.store');
 Route::get('/welcome', function () {
     return view('welcome');
 });
@@ -59,3 +62,7 @@ Route::resource('product', ProductController::class)->except('show');
 Route::resource('category', CategoryController::class)->except('show');
 Route::resource('customer', CustomerController::class)->except('show');
 Route::resource('user', UserController::class)->except('show');
+
+//admin - CRUD baru (tugas Eloquent vs Query Builder)
+Route::resource('order', OrderController::class)->except('show');   // Query Builder
+Route::resource('review', ReviewController::class)->except('show'); // Eloquent
