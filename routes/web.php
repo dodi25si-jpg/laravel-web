@@ -17,6 +17,7 @@ Route::get('/home', function () {
 
 // Route untuk memproses form (POST)
 Route::post('/question/store', [QuestionController::class, 'store'])->name('question.store');
+
 Route::get('/dodi', function () {
     return 'Selamat Datang di Website Kampus PCR!';
 });

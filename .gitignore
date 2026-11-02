@@ -25,3 +25,6 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Folder repo git lain (jangan di-commit sebagai nested repo)
+/pfw_dodi_lab/
