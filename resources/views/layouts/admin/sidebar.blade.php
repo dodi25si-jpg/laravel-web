@@ -61,11 +61,14 @@
   </div>
 
   <div class="sidebar-profile">
-    <img src="{{ asset('assets-admin/images/kantinku.png') }}" alt="Administrator" class="sidebar-profile-img"
+    <img src="{{ asset('assets-admin/images/kantinku.png') }}" alt="{{ auth()->user()->name }}" class="sidebar-profile-img"
       onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=256&auto=format&fit=crop'">
     <div class="sidebar-profile-info">
-      <div class="sidebar-profile-name">Administrator</div>
-      <div class="sidebar-profile-email">admin@email.com</div>
+      <div class="sidebar-profile-name">{{ auth()->user()->name }}</div>
+      <div class="sidebar-profile-email">
+        <span class="badge bg-primary">{{ auth()->user()->roleLabel() }}</span>
+        {{ auth()->user()->email }}
+      </div>
     </div>
   </div>
 </div>
