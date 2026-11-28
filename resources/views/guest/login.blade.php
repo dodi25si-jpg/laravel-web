@@ -15,16 +15,16 @@
             @csrf
 
             <div class="mb-3">
-              <label for="username" class="form-label fw-semibold">Username</label>
+              <label for="email" class="form-label fw-semibold">Email</label>
               <div class="input-group">
-                <span class="input-group-text"><i class="bi bi-person"></i></span>
-                <input type="text" id="username" name="username" value="{{ old('username') }}"
-                       class="form-control @error('username') is-invalid @enderror" placeholder="Masukkan username" autofocus>
+                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                <input type="email" id="email" name="email" value="{{ old('email') }}"
+                       class="form-control @error('email') is-invalid @enderror" placeholder="nama@email.com" autofocus>
               </div>
-              @error('username') <div class="text-danger small mt-1">{{ $message }}</div> @enderror
+              @error('email') <div class="text-danger small mt-1">{{ $message }}</div> @enderror
             </div>
 
-            <div class="mb-4">
+            <div class="mb-3">
               <label for="password" class="form-label fw-semibold">Password</label>
               <div class="input-group">
                 <span class="input-group-text"><i class="bi bi-lock"></i></span>
@@ -32,6 +32,11 @@
                        class="form-control @error('password') is-invalid @enderror" placeholder="Masukkan password">
               </div>
               @error('password') <div class="text-danger small mt-1">{{ $message }}</div> @enderror
+            </div>
+
+            <div class="form-check mb-4">
+              <input class="form-check-input" type="checkbox" name="remember" id="remember" value="1">
+              <label class="form-check-label small" for="remember">Ingat saya</label>
             </div>
 
             <button type="submit" class="btn btn-auth w-100">Masuk</button>

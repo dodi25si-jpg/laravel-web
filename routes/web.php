@@ -53,7 +53,8 @@ Route::get('/Admin', [AdminController::class, 'index'])->name('admin.dashboard')
 Route::get('/', [GuestController::class, 'index'])->name('home');
 Route::get('/Guest', fn () => redirect('/'));
 Route::get('/auth', [GuestController::class, 'login'])->name('auth');
-Route::post('/auth', [AuthController::class, 'login'])->name('auth.login');
+Route::post('/auth', [AuthController::class, 'login'])->middleware('throttle:10,1')->name('auth.login');
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::get('/register', [GuestController::class, 'register'])->name('register');
 Route::post('/register', [AuthController::class, 'register'])->name('auth.register');
 

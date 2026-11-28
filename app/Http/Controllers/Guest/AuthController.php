@@ -5,32 +5,59 @@ namespace App\Http\Controllers\Guest;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
     /**
-     * Soal 2 - proses form login (POST /auth).
-     * Logika sederhana: jika username dan password SAMA => Dashboard Admin,
-     * jika tidak => kembali ke halaman login beserta alert.
+     * Proses form login (POST /auth).
+     * Kredensial dicek ke tabel users lewat Auth::attempt() (password di-hash).
+     * Setelah berhasil, user diarahkan sesuai rolenya.
      */
     public function login(Request $request)
     {
-        $request->validate([
-            'username' => 'required',
+        $credentials = $request->validate([
+            'email'    => 'required|email',
             'password' => 'required',
         ], [
-            'username.required' => 'Username wajib diisi.',
+            'email.required'    => 'Email wajib diisi.',
+            'email.email'       => 'Format email tidak valid.',
             'password.required' => 'Password wajib diisi.',
         ]);
 
-        if ($request->username === $request->password) {
-            return redirect()->route('admin.dashboard');
+        if (! Auth::attempt($credentials, $request->boolean('remember'))) {
+            return redirect()->route('auth')
+                ->withInput($request->only('email'))
+                ->with('error', 'Login gagal! Email atau password salah.');
         }
 
-        return redirect()->route('auth')
-            ->withInput($request->only('username'))
-            ->with('error', 'Login gagal! Username dan password tidak sama.');
+        // Cegah session fixation
+        $request->session()->regenerate();
+
+        if (Auth::user()->isAdmin()) {
+            return redirect()->intended(route('admin.dashboard'))
+                ->with('success', 'Selamat datang, '.Auth::user()->name.'!');
+        }
+
+        // Pelanggan tidak boleh "dilempar" ke halaman admin yang tadi dituju
+        $request->session()->forget('url.intended');
+
+        return redirect()->route('home')
+            ->with('success', 'Selamat datang, '.Auth::user()->name.'!');
+    }
+
+    /**
+     * Logout (POST /logout).
+     */
+    public function logout(Request $request)
+    {
+        Auth::logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('auth')->with('success', 'Anda telah logout.');
     }
 
     /**
