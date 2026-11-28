@@ -46,24 +46,32 @@ Route::get('/welcome', function () {
     return view('welcome');
 });
 
-//admin 
-Route::get('/Admin', [AdminController::class, 'index'])->name('admin.dashboard');
-
 //guest (partial view) - Home, Login, Register
 Route::get('/', [GuestController::class, 'index'])->name('home');
 Route::get('/Guest', fn () => redirect('/'));
-Route::get('/auth', [GuestController::class, 'login'])->name('auth');
-Route::post('/auth', [AuthController::class, 'login'])->middleware('throttle:10,1')->name('auth.login');
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-Route::get('/register', [GuestController::class, 'register'])->name('register');
-Route::post('/register', [AuthController::class, 'register'])->name('auth.register');
 
-//admin - CRUD (Product, Category, Customer, User)
-Route::resource('product', ProductController::class)->except('show');
-Route::resource('category', CategoryController::class)->except('show');
-Route::resource('customer', CustomerController::class)->except('show');
-Route::resource('user', UserController::class)->except('show');
+// Hanya untuk tamu (belum login). User yang sudah login akan diarahkan ke dashboard sesuai role.
+Route::middleware('guest')->group(function () {
+    Route::get('/auth', [GuestController::class, 'login'])->name('auth');
+    Route::post('/auth', [AuthController::class, 'login'])->middleware('throttle:10,1')->name('auth.login');
+    Route::get('/register', [GuestController::class, 'register'])->name('register');
+    Route::post('/register', [AuthController::class, 'register'])->name('auth.register');
+});
 
-//admin - CRUD baru (tugas Eloquent vs Query Builder)
-Route::resource('order', OrderController::class)->except('show');   // Query Builder
-Route::resource('review', ReviewController::class)->except('show'); // Eloquent
+// Logout hanya untuk yang sudah login
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
+
+// ==================== AREA ADMIN (wajib login + role admin) ====================
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('/Admin', [AdminController::class, 'index'])->name('admin.dashboard');
+
+    //admin - CRUD (Product, Category, Customer, User)
+    Route::resource('product', ProductController::class)->except('show');
+    Route::resource('category', CategoryController::class)->except('show');
+    Route::resource('customer', CustomerController::class)->except('show');
+    Route::resource('user', UserController::class)->except('show');
+
+    //admin - CRUD baru (tugas Eloquent vs Query Builder)
+    Route::resource('order', OrderController::class)->except('show');   // Query Builder
+    Route::resource('review', ReviewController::class)->except('show'); // Eloquent
+});

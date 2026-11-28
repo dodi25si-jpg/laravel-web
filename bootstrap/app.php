@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsureUserHasRole;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -12,7 +13,18 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Alias middleware role: dipakai sebagai ->middleware('role:admin')
+        $middleware->alias([
+            'role' => EnsureUserHasRole::class,
+        ]);
+
+        // Belum login -> ke halaman login
+        $middleware->redirectGuestsTo(fn () => route('auth'));
+
+        // Sudah login tapi membuka halaman login/register -> ke dashboard sesuai role
+        $middleware->redirectUsersTo(
+            fn () => auth()->user()?->isAdmin() ? route('admin.dashboard') : route('home')
+        );
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

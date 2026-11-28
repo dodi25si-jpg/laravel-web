@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\Customer;
 use App\Models\Product;
 use App\Models\Review;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
@@ -13,6 +14,14 @@ use Tests\TestCase;
 class OrderReviewCrudTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // Seluruh halaman CRUD admin wajib login sebagai Admin
+        $this->actingAs(User::factory()->admin()->create());
+    }
 
     private function seedBase(): array
     {

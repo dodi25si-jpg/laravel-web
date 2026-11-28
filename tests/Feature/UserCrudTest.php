@@ -11,6 +11,14 @@ class UserCrudTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // Seluruh halaman CRUD admin wajib login sebagai Admin
+        $this->actingAs(User::factory()->admin()->create());
+    }
+
     private function validPayload(array $override = []): array
     {
         return array_merge([
@@ -52,7 +60,7 @@ class UserCrudTest extends TestCase
             ->assertSessionHasErrors(['name', 'password'])
             ->assertSessionHasInput('email', 'budi@example.com');
 
-        $this->assertDatabaseCount('users', 0);
+        $this->assertDatabaseCount('users', 1); // hanya admin yang sedang login
 
         // Halaman create menampilkan pesan error & nilai lama (kecuali password)
         $this->get(route('user.create'))->assertOk();
