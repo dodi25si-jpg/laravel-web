@@ -20,9 +20,17 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        // Akun Admin (password di-hash otomatis oleh cast 'hashed').
+        // updateOrCreate: aman dijalankan berulang & memastikan role-nya admin.
+        User::updateOrCreate(
+            ['email' => 'admin@kantinku.com'],
+            ['name' => 'Administrator', 'password' => 'admin12345', 'role' => User::ROLE_ADMIN]
+        );
+
+        // Akun Pelanggan contoh untuk menguji login sebagai customer.
         User::firstOrCreate(
             ['email' => 'test@example.com'],
-            ['name' => 'Test User', 'password' => 'password'] // di-hash otomatis oleh cast 'hashed'
+            ['name' => 'Test User', 'password' => 'password', 'role' => User::ROLE_CUSTOMER]
         );
 
         // Kategori awal supaya form Tambah Produk langsung bisa dipakai
