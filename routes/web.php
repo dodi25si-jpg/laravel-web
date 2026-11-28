@@ -5,6 +5,7 @@ use App\Http\Controllers\QuestionController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Guest\GuestController;
 use App\Http\Controllers\Guest\AuthController;
+use App\Http\Controllers\Guest\PasswordResetController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\CategoryController;
@@ -56,6 +57,12 @@ Route::middleware('guest')->group(function () {
     Route::post('/auth', [AuthController::class, 'login'])->middleware('throttle:10,1')->name('auth.login');
     Route::get('/register', [GuestController::class, 'register'])->name('register');
     Route::post('/register', [AuthController::class, 'register'])->name('auth.register');
+
+    // Lupa & reset password
+    Route::get('/forgot-password', [PasswordResetController::class, 'showForgotForm'])->name('password.request');
+    Route::post('/forgot-password', [PasswordResetController::class, 'sendResetLink'])->middleware('throttle:5,1')->name('password.email');
+    Route::get('/reset-password/{token}', [PasswordResetController::class, 'showResetForm'])->name('password.reset');
+    Route::post('/reset-password', [PasswordResetController::class, 'reset'])->name('password.update');
 });
 
 // Logout hanya untuk yang sudah login
