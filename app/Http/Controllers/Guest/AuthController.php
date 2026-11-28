@@ -83,6 +83,8 @@ class AuthController extends Controller
             'name'     => $request->name,
             'email'    => $request->email,
             'password' => Hash::make($request->password),
+            // Role SELALU customer untuk pendaftaran publik, tidak diambil dari input form
+            'role'     => User::ROLE_CUSTOMER,
         ]);
 
         return redirect()->route('auth')->with('success', 'Registrasi berhasil, silakan login.');
