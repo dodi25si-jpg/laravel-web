@@ -21,6 +21,7 @@
             <th class="ps-4">No</th>
             <th>Name</th>
             <th>Email</th>
+            <th>Role</th>
             <th>Dibuat</th>
             <th class="text-end pe-4">Aksi</th>
           </tr>
@@ -31,6 +32,9 @@
               <td class="ps-4 fw-semibold">{{ $loop->iteration }}</td>
               <td class="fw-bold text-dark">{{ $item->name }}</td>
               <td>{{ $item->email }}</td>
+              <td>
+                <span class="badge {{ $item->isAdmin() ? 'bg-primary' : 'bg-secondary' }}">{{ $item->roleLabel() }}</span>
+              </td>
               <td>{{ $item->created_at ? $item->created_at->format('d-m-Y H:i') : '-' }}</td>
               <td class="text-end pe-4">
                 <a href="{{ route('user.edit', $item->id) }}" class="btn btn-info btn-sm">
@@ -48,14 +52,14 @@
             </tr>
           @empty
             <tr>
-              <td colspan="5" class="text-center py-4 text-muted">
+              <td colspan="6" class="text-center py-4 text-muted">
                 <i class="bi bi-people fs-2 d-block mb-2"></i>
                 Belum ada data user tersedia.
               </td>
             </tr>
           @endforelse
           <tr id="no-result-row" class="d-none">
-            <td colspan="5" class="text-center py-4 text-muted">
+            <td colspan="6" class="text-center py-4 text-muted">
               <i class="bi bi-search fs-2 d-block mb-2"></i>
               User tidak ditemukan.
             </td>

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 use Throwable;
@@ -22,6 +23,8 @@ class UserController extends Controller
             'email.required'     => 'Email wajib diisi.',
             'email.email'        => 'Format email tidak valid.',
             'email.unique'       => 'Email sudah digunakan oleh user lain.',
+            'role.required'      => 'Role wajib dipilih.',
+            'role.in'            => 'Role tidak valid.',
             'password.required'  => 'Password wajib diisi.',
             'password.min'       => 'Password minimal 8 karakter.',
             'password.confirmed' => 'Konfirmasi password tidak sama dengan password.',
@@ -45,12 +48,14 @@ class UserController extends Controller
             'name'     => 'required|string|max:100',
             'email'    => 'required|email|max:255|unique:users,email',
             'password' => 'required|min:8|confirmed',
+            'role'     => ['required', Rule::in(array_keys(User::ROLES))],
         ], $this->messages());
 
         try {
             $data['name'] = $request->name;
             $data['email'] = $request->email;
             $data['password'] = Hash::make($request->password);
+            $data['role'] = $request->role;
 
             User::create($data);
         } catch (Throwable $e) {
@@ -77,11 +82,18 @@ class UserController extends Controller
             'email'    => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
             // Saat edit, password boleh dikosongkan (berarti password lama dipertahankan)
             'password' => 'nullable|min:8|confirmed',
+            'role'     => ['required', Rule::in(array_keys(User::ROLES))],
         ], $this->messages());
+
+        // Admin tidak boleh menurunkan role dirinya sendiri (agar tidak terkunci dari sistem)
+        if ($user->id === Auth::id() && $request->role !== User::ROLE_ADMIN) {
+            return back()->withInput()->with('error', 'Anda tidak bisa mengubah role akun Anda sendiri.');
+        }
 
         try {
             $user->name = $request->name;
             $user->email = $request->email;
+            $user->role = $request->role;
 
             if ($request->filled('password')) {
                 $user->password = Hash::make($request->password);
@@ -100,6 +112,11 @@ class UserController extends Controller
     public function destroy(string $id)
     {
         $user = User::findOrFail($id);
+
+        // Admin tidak boleh menghapus akunnya sendiri
+        if ($user->id === Auth::id()) {
+            return redirect()->route('user.index')->with('error', 'Anda tidak bisa menghapus akun Anda sendiri.');
+        }
 
         try {
             $user->delete();

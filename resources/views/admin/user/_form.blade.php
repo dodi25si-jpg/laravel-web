@@ -19,6 +19,16 @@
   @error('email')<div class="invalid-feedback">{{ $message }}</div>@enderror
 </div>
 
+<div class="mb-3">
+  <label for="role" class="form-label fw-bold">Role</label>
+  <select name="role" id="role" class="form-select @error('role') is-invalid @enderror">
+    @foreach (\App\Models\User::ROLES as $value => $label)
+      <option value="{{ $value }}" @selected(old('role', $dataUser->role ?? \App\Models\User::ROLE_CUSTOMER) === $value)>{{ $label }}</option>
+    @endforeach
+  </select>
+  @error('role')<div class="invalid-feedback">{{ $message }}</div>@enderror
+</div>
+
 <div class="row">
   <div class="col-md-6 mb-3">
     <label for="password" class="form-label fw-bold">Password</label>

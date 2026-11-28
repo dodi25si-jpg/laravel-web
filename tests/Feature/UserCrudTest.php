@@ -23,6 +23,7 @@ class UserCrudTest extends TestCase
     {
         return array_merge([
             'name' => 'Budi Santoso',
+            'role' => 'customer',
             'email' => 'budi@example.com',
             'password' => 'rahasia123',
             'password_confirmation' => 'rahasia123',
@@ -97,6 +98,7 @@ class UserCrudTest extends TestCase
 
         $this->put(route('user.update', $user->id), [
             'name' => 'Nama Baru',
+            'role' => 'customer',
             'email' => $user->email, // email sendiri tidak dianggap duplikat
         ])->assertRedirect(route('user.index'))->assertSessionHas('success');
 
@@ -111,6 +113,7 @@ class UserCrudTest extends TestCase
 
         $this->put(route('user.update', $user->id), [
             'name' => $user->name,
+            'role' => 'customer',
             'email' => $user->email,
             'password' => 'passwordbaru1',
             'password_confirmation' => 'passwordbaru1',
@@ -128,6 +131,7 @@ class UserCrudTest extends TestCase
             ->from(route('user.edit', $user->id))
             ->put(route('user.update', $user->id), [
                 'name' => 'Edit Gagal',
+                'role' => 'customer',
                 'email' => 'dipakai@example.com',
             ])
             ->assertSee('Email sudah digunakan oleh user lain.')
@@ -166,5 +170,43 @@ class UserCrudTest extends TestCase
                 $route
             );
         }
+    }
+
+    public function test_admin_bisa_menentukan_role_saat_menambah_user(): void
+    {
+        $this->post(route('user.store'), $this->validPayload(['role' => 'admin']))
+            ->assertRedirect(route('user.index'));
+
+        $this->assertSame('admin', User::where('email', 'budi@example.com')->firstOrFail()->role);
+    }
+
+    public function test_role_tidak_valid_ditolak(): void
+    {
+        $this->post(route('user.store'), $this->validPayload(['role' => 'superadmin']))
+            ->assertSessionHasErrors('role');
+    }
+
+    public function test_admin_bisa_mengubah_role_user_lain(): void
+    {
+        $user = User::factory()->create();
+
+        $this->put(route('user.update', $user->id), [
+            'name' => $user->name, 'email' => $user->email, 'role' => 'admin',
+        ])->assertRedirect(route('user.index'));
+
+        $this->assertSame('admin', $user->fresh()->role);
+    }
+
+    public function test_admin_tidak_bisa_menurunkan_role_atau_menghapus_dirinya_sendiri(): void
+    {
+        $me = User::where('role', 'admin')->firstOrFail();
+
+        $this->put(route('user.update', $me->id), [
+            'name' => $me->name, 'email' => $me->email, 'role' => 'customer',
+        ])->assertSessionHas('error');
+        $this->assertSame('admin', $me->fresh()->role);
+
+        $this->delete(route('user.destroy', $me->id))->assertSessionHas('error');
+        $this->assertDatabaseHas('users', ['id' => $me->id]);
     }
 }
