@@ -43,6 +43,9 @@
             </div>
 
             <button type="submit" class="btn btn-auth w-100">Masuk</button>
+            <a href="{{ route('redirect.google') }}" class="btn btn-outline-primary w-100 mt-2">
+              <i class="bi bi-google"></i> Masuk dengan Google
+            </a>
           </form>
 
           <p class="text-center text-muted small mt-4 mb-0">

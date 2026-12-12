@@ -82,3 +82,11 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('order', OrderController::class)->except('show');   // Query Builder
     Route::resource('review', ReviewController::class)->except('show'); // Eloquent
 });
+
+Route::get('/auth/redirect-google',
+    [AuthController::class, 'redirectToGoogle']
+)->name('redirect.google');
+
+Route::get('/google/callback',
+    [AuthController::class, 'handleGoogleCallback']
+)->name('google.callback');

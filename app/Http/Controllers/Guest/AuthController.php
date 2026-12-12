@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Laravel\Socialite\Socialite;
 
 class AuthController extends Controller
 {
@@ -46,6 +47,21 @@ class AuthController extends Controller
         return redirect()->route('home')
             ->with('success', 'Selamat datang, '.Auth::user()->name.'!');
     }
+
+    public function redirectToGoogle()
+{
+    return Socialite::driver('google')->redirect();
+}
+
+
+public function handleGoogleCallback()
+{
+    $googleUser = Socialite::driver('google')->user();
+    $email_user = $googleUser->email;
+    dd($email_user);
+    
+    /** Kode untuk autentikasi dan redirect */ 
+}
 
     /**
      * Logout (POST /logout).
