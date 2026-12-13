@@ -4,9 +4,11 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Notifications\WelcomeUser;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Password;
 use Illuminate\Validation\Rule;
 use Throwable;
 
@@ -57,14 +59,25 @@ class UserController extends Controller
             $data['password'] = Hash::make($request->password);
             $data['role'] = $request->role;
 
-            User::create($data);
+            $user = User::create($data);
         } catch (Throwable $e) {
             report($e);
 
             return back()->withInput()->with('error', 'Data user gagal disimpan, silakan coba lagi.');
         }
 
-        return redirect()->route('user.index')->with('success', 'Penambahan Data Berhasil!');
+        // Kirim notifikasi ke user baru (info akun + link reset password).
+        // Data sudah tersimpan, jadi kegagalan SMTP tidak membatalkan penambahan user.
+        try {
+            $user->notify(new WelcomeUser(Password::createToken($user)));
+        } catch (Throwable $e) {
+            report($e);
+
+            return redirect()->route('user.index')
+                ->with('success', 'Penambahan Data Berhasil, tetapi email notifikasi gagal dikirim.');
+        }
+
+        return redirect()->route('user.index')->with('success', 'Penambahan Data Berhasil! Email notifikasi sudah dikirim.');
     }
 
     public function edit(string $id)
