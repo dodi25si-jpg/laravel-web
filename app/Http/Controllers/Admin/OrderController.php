@@ -5,6 +5,9 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Notification;
+use App\Notifications\OrderStatusUpdated;
+use Throwable;
 
 /**
  * CRUD PESANAN  ->  menggunakan QUERY BUILDER (DB::table), TANPA Model.
@@ -101,7 +104,8 @@ class OrderController extends Controller
     // UPDATE - where()->update()
     public function update(Request $request, string $id)
     {
-        abort_if(! DB::table('orders')->where('order_id', $id)->exists(), 404);
+        $oldOrder = DB::table('orders')->where('order_id', $id)->first();
+        abort_if(! $oldOrder, 404);
 
         $request->validate($this->rules(), $this->messages());
 
@@ -117,7 +121,40 @@ class OrderController extends Controller
             'updated_at'  => now(),
         ]);
 
+        // EMAIL #2 (kondisi custom): kirim email ke pelanggan HANYA jika status pesanan berubah.
+        if ($oldOrder->status !== $request->status) {
+            $this->notifyStatusChanged($id, $oldOrder->status, $request->status);
+        }
+
         return redirect()->route('order.index')->with('success', 'Perubahan Data Berhasil!');
+    }
+
+    // Kirim email perubahan status ke pelanggan pemilik pesanan.
+    // Kegagalan SMTP hanya dicatat di log, update pesanan tetap berhasil.
+    private function notifyStatusChanged(string $id, string $oldStatus, string $newStatus): void
+    {
+        try {
+            $order = DB::table('orders')
+                ->join('customers', 'orders.customer_id', '=', 'customers.customer_id')
+                ->join('products', 'orders.product_id', '=', 'products.product_id')
+                ->where('orders.order_id', $id)
+                ->select('orders.*', 'customers.first_name', 'customers.last_name',
+                         'customers.email', 'products.name as product_name')
+                ->first();
+
+            Notification::route('mail', [$order->email => trim($order->first_name.' '.$order->last_name)])
+                ->notify(new OrderStatusUpdated(
+                    trim($order->first_name.' '.$order->last_name),
+                    $order->order_id,
+                    $order->product_name,
+                    $order->quantity,
+                    $order->total_price,
+                    $oldStatus,
+                    $newStatus,
+                ));
+        } catch (Throwable $e) {
+            report($e);
+        }
     }
 
     // DELETE - where()->delete()
