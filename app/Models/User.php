@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Models;
 
 use Database\Factories\UserFactory;
@@ -16,12 +15,12 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
-    public const ROLE_ADMIN = 'admin';
+    public const ROLE_ADMIN    = 'admin';
     public const ROLE_CUSTOMER = 'customer';
 
     /** Daftar role beserta label yang ditampilkan di header/sidebar. */
     public const ROLES = [
-        self::ROLE_ADMIN => 'Admin',
+        self::ROLE_ADMIN    => 'Admin',
         self::ROLE_CUSTOMER => 'Pelanggan',
     ];
 
@@ -34,7 +33,7 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
-            'password' => 'hashed',
+            'password'          => 'hashed',
         ];
     }
 

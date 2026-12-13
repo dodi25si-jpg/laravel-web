@@ -48,19 +48,29 @@ class AuthController extends Controller
             ->with('success', 'Selamat datang, '.Auth::user()->name.'!');
     }
 
-    public function redirectToGoogle()
+
+public function redirectToGoogle()
 {
     return Socialite::driver('google')->redirect();
 }
 
-
 public function handleGoogleCallback()
 {
-    $googleUser = Socialite::driver('google')->user();
-    $email_user = $googleUser->email;
-    dd($email_user);
-    
-    /** Kode untuk autentikasi dan redirect */ 
+    try {
+        // Mengambil data user dari Google
+        $googleUser = Socialite::driver('google')->user();
+
+        // Mengambil email pengguna
+        $email_user = $googleUser->getEmail();
+
+        // Menampilkan email untuk pengecekan
+        dd($email_user);
+
+    } catch (\Exception $e) {
+
+        // Menampilkan pesan error jika terjadi masalah
+        dd($e->getMessage());
+    }
 }
 
     /**
