@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Laravel\Socialite\Socialite;
 
 class AuthController extends Controller
@@ -49,29 +50,68 @@ class AuthController extends Controller
     }
 
 
-public function redirectToGoogle()
-{
-    return Socialite::driver('google')->redirect();
-}
-
-public function handleGoogleCallback()
-{
-    try {
-        // Mengambil data user dari Google
-        $googleUser = Socialite::driver('google')->user();
-
-        // Mengambil email pengguna
-        $email_user = $googleUser->getEmail();
-
-        // Menampilkan email untuk pengecekan
-        dd($email_user);
-
-    } catch (\Exception $e) {
-
-        // Menampilkan pesan error jika terjadi masalah
-        dd($e->getMessage());
+    /**
+     * Langkah 1 Login Google: arahkan browser ke halaman login Google (GET /auth/redirect-google).
+     */
+    public function redirectToGoogle()
+    {
+        return Socialite::driver('google')->redirect();
     }
-}
+
+    /**
+     * Langkah 2 Login Google: Google mengembalikan user ke sini (GET /google/callback).
+     * - Email sudah terdaftar  -> langsung login sebagai user tersebut.
+     * - Email belum terdaftar  -> dibuatkan akun baru (role customer), lalu login.
+     */
+    public function handleGoogleCallback(Request $request)
+    {
+        try {
+            $googleUser = Socialite::driver('google')->user();
+        } catch (\Throwable $e) {
+            report($e);
+
+            return redirect()->route('auth')
+                ->with('error', 'Login dengan Google gagal atau dibatalkan. Silakan coba lagi.');
+        }
+
+        $email = $googleUser->getEmail();
+
+        if (! $email) {
+            return redirect()->route('auth')
+                ->with('error', 'Akun Google Anda tidak menyediakan alamat email.');
+        }
+
+        $user = User::where('email', $email)->first();
+
+        if (! $user) {
+            $user = User::create([
+                'name'     => $googleUser->getName() ?: $email,
+                'email'    => $email,
+                // Akun Google tidak punya password lokal; diisi acak (otomatis di-hash oleh cast 'hashed').
+                'password' => Str::random(40),
+                // Role SELALU customer untuk pendaftaran publik
+                'role'     => User::ROLE_CUSTOMER,
+            ]);
+
+            // Email dari Google sudah diverifikasi oleh Google
+            $user->forceFill(['email_verified_at' => now()])->save();
+        }
+
+        Auth::login($user, true);
+
+        // Cegah session fixation
+        $request->session()->regenerate();
+
+        if ($user->isAdmin()) {
+            return redirect()->intended(route('admin.dashboard'))
+                ->with('success', 'Selamat datang, '.$user->name.'!');
+        }
+
+        $request->session()->forget('url.intended');
+
+        return redirect()->route('home')
+            ->with('success', 'Selamat datang, '.$user->name.'!');
+    }
 
     /**
      * Logout (POST /logout).
