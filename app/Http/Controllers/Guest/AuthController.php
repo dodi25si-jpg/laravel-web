@@ -4,9 +4,11 @@ namespace App\Http\Controllers\Guest;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Notifications\WelcomeUser;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
 use Laravel\Socialite\Socialite;
 
@@ -145,7 +147,7 @@ class AuthController extends Controller
             'password.confirmed' => 'Konfirmasi password tidak sama dengan password.',
         ]);
 
-        User::create([
+        $user = User::create([
             'name'     => $request->name,
             'email'    => $request->email,
             'password' => Hash::make($request->password),
@@ -153,6 +155,15 @@ class AuthController extends Controller
             'role'     => User::ROLE_CUSTOMER,
         ]);
 
-        return redirect()->route('auth')->with('success', 'Registrasi berhasil, silakan login.');
+        // EMAIL #1: kirim email selamat datang + link reset password.
+        // Jika SMTP bermasalah, registrasi tetap berhasil (akun sudah tersimpan).
+        try {
+            $token = Password::createToken($user);
+            $user->notify(new WelcomeUser($token));
+        } catch (\Throwable $e) {
+            report($e);
+        }
+
+        return redirect()->route('auth')->with('success', 'Registrasi berhasil, silakan cek email Anda lalu login.');
     }
 }
