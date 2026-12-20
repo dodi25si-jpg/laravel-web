@@ -5,7 +5,7 @@
 @section('content')
 <div class="card mb-4 col-md-8">
   <div class="card-body">
-    <form action="{{ route('user.update', $dataUser->id) }}" method="POST">
+    <form action="{{ route('user.update', $dataUser->id) }}" method="POST" enctype="multipart/form-data">
       @csrf
       @method('PUT')
 

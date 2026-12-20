@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Guest;
 
 use App\Http\Controllers\Controller;
+use App\Models\Product;
 use App\Models\Review;
 use Illuminate\Support\Facades\DB;
 
@@ -33,6 +34,12 @@ class GuestController extends Controller
         $data['dataReview'] = Review::with(['customer', 'product'])
             ->latest()
             ->take(6)
+            ->get();
+
+        // ELOQUENT: produk + kategori + semua gambarnya (eager loading, hindari N+1)
+        $data['dataProduct'] = Product::with(['category', 'images'])
+            ->latest('product_id')
+            ->take(8)
             ->get();
 
         return view('guest.home', $data);

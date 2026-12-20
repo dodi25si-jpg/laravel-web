@@ -19,6 +19,7 @@
         <thead class="table-light">
           <tr>
             <th class="ps-4">No</th>
+            <th>Gambar</th>
             <th>Nama Produk</th>
             <th>Kategori</th>
             <th>Harga</th>
@@ -30,6 +31,19 @@
           @forelse($dataProduct as $item)
             <tr class="data-row">
               <td class="ps-4 fw-semibold">{{ $loop->iteration }}</td>
+              <td>
+                @if ($item->images->isNotEmpty())
+                  <div class="position-relative d-inline-block">
+                    <img src="{{ $item->images->first()->url() }}" alt="{{ $item->name }}" class="rounded border"
+                      style="width:56px;height:56px;object-fit:cover;">
+                    @if ($item->images->count() > 1)
+                      <span class="badge bg-dark position-absolute bottom-0 end-0">{{ $item->images->count() }}</span>
+                    @endif
+                  </div>
+                @else
+                  <span class="text-muted small">-</span>
+                @endif
+              </td>
               <td class="fw-bold text-dark">{{ $item->name }}</td>
               <td><span class="badge bg-secondary">{{ $item->category->name ?? '-' }}</span></td>
               <td class="text-success fw-semibold">Rp {{ number_format($item->price, 0, ',', '.') }}</td>
@@ -50,14 +64,14 @@
             </tr>
           @empty
             <tr>
-              <td colspan="6" class="text-center py-4 text-muted">
+              <td colspan="7" class="text-center py-4 text-muted">
                 <i class="bi bi-box-seam fs-2 d-block mb-2"></i>
                 Belum ada data produk tersedia.
               </td>
             </tr>
           @endforelse
           <tr id="no-result-row" class="d-none">
-            <td colspan="6" class="text-center py-4 text-muted">
+            <td colspan="7" class="text-center py-4 text-muted">
               <i class="bi bi-search fs-2 d-block mb-2"></i>
               Produk tidak ditemukan.
             </td>

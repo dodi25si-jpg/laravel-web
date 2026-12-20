@@ -19,6 +19,7 @@
         <thead class="table-light">
           <tr>
             <th class="ps-4">No</th>
+            <th>Foto</th>
             <th>Name</th>
             <th>Email</th>
             <th>Role</th>
@@ -30,6 +31,10 @@
           @forelse($dataUser as $item)
             <tr class="data-row">
               <td class="ps-4 fw-semibold">{{ $loop->iteration }}</td>
+              <td>
+                <img src="{{ $item->photoUrl() }}" alt="{{ $item->name }}" class="rounded-circle border"
+                  style="width:40px;height:40px;object-fit:cover;">
+              </td>
               <td class="fw-bold text-dark">{{ $item->name }}</td>
               <td>{{ $item->email }}</td>
               <td>
@@ -52,14 +57,14 @@
             </tr>
           @empty
             <tr>
-              <td colspan="6" class="text-center py-4 text-muted">
+              <td colspan="7" class="text-center py-4 text-muted">
                 <i class="bi bi-people fs-2 d-block mb-2"></i>
                 Belum ada data user tersedia.
               </td>
             </tr>
           @endforelse
           <tr id="no-result-row" class="d-none">
-            <td colspan="6" class="text-center py-4 text-muted">
+            <td colspan="7" class="text-center py-4 text-muted">
               <i class="bi bi-search fs-2 d-block mb-2"></i>
               User tidak ditemukan.
             </td>

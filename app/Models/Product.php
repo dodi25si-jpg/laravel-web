@@ -26,4 +26,10 @@ class Product extends Model
     {
         return $this->hasMany(Review::class, 'product_id', 'product_id');
     }
+
+    // 1 produk bisa punya banyak gambar (one-to-many)
+    public function images()
+    {
+        return $this->hasMany(ProductImage::class, 'product_id', 'product_id');
+    }
 }

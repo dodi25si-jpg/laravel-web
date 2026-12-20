@@ -61,7 +61,7 @@
   </div>
 
   <div class="sidebar-profile">
-    <img src="{{ asset('assets-admin/images/kantinku.png') }}" alt="{{ auth()->user()->name }}" class="sidebar-profile-img"
+    <img src="{{ auth()->user()->photoUrl() }}" alt="{{ auth()->user()->name }}" class="sidebar-profile-img" style="object-fit:cover;"
       onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=256&auto=format&fit=crop'">
     <div class="sidebar-profile-info">
       <div class="sidebar-profile-name">{{ auth()->user()->name }}</div>

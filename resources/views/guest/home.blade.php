@@ -114,6 +114,9 @@
     </div>
   </section>
 
+  {{-- Partial view: produk + banyak gambar (Multiple Upload) --}}
+  @include('guest.partials._product-list', ['dataProduct' => $dataProduct])
+
   {{-- Partial view: data dari CRUD Pesanan (Query Builder) --}}
   @include('guest.partials._order-list', ['dataOrder' => $dataOrder])
 

@@ -39,7 +39,7 @@
     <div class="dropdown ms-2">
       <button class="navbar-profile-btn dropdown-toggle" type="button" data-bs-toggle="dropdown"
         aria-expanded="false" id="profile-dropdown">
-        <img src="{{ asset('assets-admin/images/kantinku.png') }}" alt="Profile Image" class="navbar-profile-img">
+        <img src="{{ auth()->user()->photoUrl() }}" alt="Profile Image" class="navbar-profile-img" style="object-fit:cover;">
         <span class="navbar-profile-name d-none d-md-inline">
           {{ auth()->user()->name }}
           <span class="badge bg-primary ms-1">{{ auth()->user()->roleLabel() }}</span>
@@ -52,6 +52,7 @@
           <small class="text-muted">{{ auth()->user()->roleLabel() }}</small>
         </li>
         <li><a class="dropdown-item" href="{{ route('admin.dashboard') }}"><i class="bi bi-grid"></i> Dashboard</a></li>
+        <li><a class="dropdown-item" href="{{ route('profile.edit') }}"><i class="bi bi-person-circle"></i> Profil Saya</a></li>
         <li><hr class="dropdown-divider"></li>
         <li>
           <form action="{{ route('logout') }}" method="POST">

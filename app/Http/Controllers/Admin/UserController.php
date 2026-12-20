@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Throwable;
 
@@ -30,6 +31,9 @@ class UserController extends Controller
             'password.required'  => 'Password wajib diisi.',
             'password.min'       => 'Password minimal 8 karakter.',
             'password.confirmed' => 'Konfirmasi password tidak sama dengan password.',
+            'photo.image'        => 'File foto harus berupa gambar.',
+            'photo.mimes'        => 'Foto harus berformat JPG, JPEG, PNG, atau WEBP.',
+            'photo.max'          => 'Ukuran foto maksimal 2 MB.',
         ];
     }
 
@@ -51,9 +55,18 @@ class UserController extends Controller
             'email'    => 'required|email|max:255|unique:users,email',
             'password' => 'required|min:8|confirmed',
             'role'     => ['required', Rule::in(array_keys(User::ROLES))],
+            'photo'    => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ], $this->messages());
 
+        $photoPath = null;
+
         try {
+            // SINGLE UPLOAD: simpan file ke storage/app/public/profile-photos, path-nya disimpan ke DB
+            if ($request->hasFile('photo')) {
+                $photoPath = $request->file('photo')->store('profile-photos', 'public');
+                $data['photo'] = $photoPath;
+            }
+
             $data['name'] = $request->name;
             $data['email'] = $request->email;
             $data['password'] = Hash::make($request->password);
@@ -62,6 +75,11 @@ class UserController extends Controller
             $user = User::create($data);
         } catch (Throwable $e) {
             report($e);
+
+            // Insert gagal -> hapus file yang sudah terlanjur tersimpan agar tidak menjadi file yatim
+            if ($photoPath) {
+                Storage::disk('public')->delete($photoPath);
+            }
 
             return back()->withInput()->with('error', 'Data user gagal disimpan, silakan coba lagi.');
         }
@@ -96,12 +114,16 @@ class UserController extends Controller
             // Saat edit, password boleh dikosongkan (berarti password lama dipertahankan)
             'password' => 'nullable|min:8|confirmed',
             'role'     => ['required', Rule::in(array_keys(User::ROLES))],
+            'photo'    => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ], $this->messages());
 
         // Admin tidak boleh menurunkan role dirinya sendiri (agar tidak terkunci dari sistem)
         if ($user->id === Auth::id() && $request->role !== User::ROLE_ADMIN) {
             return back()->withInput()->with('error', 'Anda tidak bisa mengubah role akun Anda sendiri.');
         }
+
+        $oldPhoto = $user->photo;
+        $newPhoto = null;
 
         try {
             $user->name = $request->name;
@@ -112,9 +134,24 @@ class UserController extends Controller
                 $user->password = Hash::make($request->password);
             }
 
+            // Ganti foto: simpan file baru dulu, path baru ditimpa ke kolom photo
+            if ($request->hasFile('photo')) {
+                $newPhoto = $request->file('photo')->store('profile-photos', 'public');
+                $user->photo = $newPhoto;
+            }
+
             $user->save();
+
+            // Setelah DB berhasil diubah, baru hapus file lama dari storage
+            if ($newPhoto && $oldPhoto) {
+                Storage::disk('public')->delete($oldPhoto);
+            }
         } catch (Throwable $e) {
             report($e);
+
+            if ($newPhoto) {
+                Storage::disk('public')->delete($newPhoto);
+            }
 
             return back()->withInput()->with('error', 'Perubahan data user gagal disimpan, silakan coba lagi.');
         }
@@ -132,7 +169,13 @@ class UserController extends Controller
         }
 
         try {
+            $photo = $user->photo;
             $user->delete();
+
+            // Hapus file fisik agar storage tidak menumpuk
+            if ($photo) {
+                Storage::disk('public')->delete($photo);
+            }
         } catch (Throwable $e) {
             report($e);
 

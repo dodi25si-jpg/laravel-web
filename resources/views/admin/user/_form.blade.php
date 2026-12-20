@@ -29,6 +29,27 @@
   @error('role')<div class="invalid-feedback">{{ $message }}</div>@enderror
 </div>
 
+<div class="mb-3">
+  <label for="photo" class="form-label fw-bold">Foto Profil</label>
+  <div class="d-flex align-items-center gap-3">
+    <img id="photo-preview" src="{{ $isEdit ? $dataUser->photoUrl() : asset('assets-admin/images/kantinku.png') }}"
+      alt="Preview foto" class="rounded-circle border" style="width:80px;height:80px;object-fit:cover;">
+    <div class="flex-grow-1">
+      <input type="file" name="photo" id="photo" accept="image/png,image/jpeg,image/webp"
+        class="form-control @error('photo') is-invalid @enderror">
+      @error('photo')<div class="invalid-feedback">{{ $message }}</div>@enderror
+      <div class="form-text">JPG/PNG/WEBP, maksimal 2 MB.{{ $isEdit ? ' Kosongkan jika tidak ingin mengganti foto.' : '' }}</div>
+    </div>
+  </div>
+</div>
+<script>
+  document.getElementById('photo').addEventListener('change', function () {
+    if (this.files && this.files[0]) {
+      document.getElementById('photo-preview').src = URL.createObjectURL(this.files[0]);
+    }
+  });
+</script>
+
 <div class="row">
   <div class="col-md-6 mb-3">
     <label for="password" class="form-label fw-bold">Password</label>

@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\ReviewController;
+use App\Http\Controllers\Admin\ProfileController;
 
 // Route untuk menampilkan halaman utama/form (GET)
 Route::get('/home', function () {
@@ -71,6 +72,10 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->n
 // ==================== AREA ADMIN (wajib login + role admin) ====================
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/Admin', [AdminController::class, 'index'])->name('admin.dashboard');
+
+    // Profil saya - update foto profil (single upload)
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profile/photo', [ProfileController::class, 'updatePhoto'])->name('profile.photo');
 
     //admin - CRUD (Product, Category, Customer, User)
     Route::resource('product', ProductController::class)->except('show');

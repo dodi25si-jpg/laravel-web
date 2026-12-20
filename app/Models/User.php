@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password', 'role'])]
+#[Fillable(['name', 'email', 'password', 'role', 'photo'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -51,5 +51,16 @@ class User extends Authenticatable
     public function roleLabel(): string
     {
         return self::ROLES[$this->role] ?? ucfirst((string) $this->role);
+    }
+
+    /**
+     * URL foto profil. Jika user belum upload, pakai gambar default.
+     * Path di DB (profile-photos/xxx.jpg) -> http://host/storage/profile-photos/xxx.jpg
+     */
+    public function photoUrl(): string
+    {
+        return $this->photo
+            ? asset('storage/'.$this->photo)
+            : asset('assets-admin/images/kantinku.png');
     }
 }
