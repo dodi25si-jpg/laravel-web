@@ -32,6 +32,11 @@
   {{-- start js --}}
   @include('layouts.guest.js')
   {{-- end js --}}
+
+  {{-- Modal pesan: hanya untuk pelanggan yang login (tombol "Pesan" di kartu menu) --}}
+  @if (auth()->check() && auth()->user()->isCustomer())
+    @include('customer.partials._order-modal')
+  @endif
 </body>
 
 </html>

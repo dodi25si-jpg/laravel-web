@@ -19,6 +19,11 @@ class ProductImage extends Model
     /** URL publik gambar: storage/product-images/xxx.jpg */
     public function url(): string
     {
+        // Gambar bawaan menu (seeder) ada di public/assets-guest/menu, bukan di storage
+        if (str_starts_with($this->path, 'assets-guest/')) {
+            return asset($this->path);
+        }
+
         return asset('storage/'.$this->path);
     }
 }

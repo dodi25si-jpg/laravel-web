@@ -13,6 +13,10 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\ReviewController;
 use App\Http\Controllers\Admin\ProfileController;
+use App\Http\Controllers\Customer\HomeController as CustomerHomeController;
+use App\Http\Controllers\Customer\MenuController as CustomerMenuController;
+use App\Http\Controllers\Customer\OrderController as CustomerOrderController;
+use App\Http\Controllers\Customer\ReviewController as CustomerReviewController;
 
 // Route untuk menampilkan halaman utama/form (GET)
 Route::get('/home', function () {
@@ -86,6 +90,18 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     //admin - CRUD baru (tugas Eloquent vs Query Builder)
     Route::resource('order', OrderController::class)->except('show');   // Query Builder
     Route::resource('review', ReviewController::class)->except('show'); // Eloquent
+});
+
+// ==================== AREA PELANGGAN (wajib login + role customer) ====================
+Route::middleware(['auth', 'role:customer'])->group(function () {
+    Route::get('/beranda', [CustomerHomeController::class, 'index'])->name('customer.home');
+    Route::get('/menu', [CustomerMenuController::class, 'index'])->name('customer.menu');   // search + filter + pagination
+
+    Route::get('/pesanan-saya', [CustomerOrderController::class, 'index'])->name('customer.orders');
+    Route::post('/pesan', [CustomerOrderController::class, 'store'])->name('customer.order.store');
+    Route::patch('/pesanan-saya/{id}/batal', [CustomerOrderController::class, 'cancel'])->name('customer.order.cancel');
+
+    Route::post('/ulasan', [CustomerReviewController::class, 'store'])->name('customer.review.store');
 });
 
 Route::get('/auth/redirect-google',

@@ -23,7 +23,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // Sudah login tapi membuka halaman login/register -> ke dashboard sesuai role
         $middleware->redirectUsersTo(
-            fn () => auth()->user()?->isAdmin() ? route('admin.dashboard') : route('home')
+            fn () => auth()->user()?->isAdmin() ? route('admin.dashboard') : route('customer.home')
         );
     })
     ->withExceptions(function (Exceptions $exceptions): void {

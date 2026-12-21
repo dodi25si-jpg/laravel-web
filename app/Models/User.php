@@ -63,4 +63,21 @@ class User extends Authenticatable
             ? asset('storage/'.$this->photo)
             : asset('assets-admin/images/kantinku.png');
     }
+
+    /**
+     * Data pelanggan (tabel customers) milik user ini, dicocokkan lewat email.
+     * Dibuat otomatis jika belum ada, supaya user baru bisa langsung memesan.
+     */
+    public function customerProfile(): Customer
+    {
+        $parts = preg_split('/\s+/', trim($this->name), 2);
+
+        return Customer::firstOrCreate(
+            ['email' => $this->email],
+            [
+                'first_name' => $parts[0] ?: 'Pelanggan',
+                'last_name'  => $parts[1] ?? '-',
+            ]
+        );
+    }
 }

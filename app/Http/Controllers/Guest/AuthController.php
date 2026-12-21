@@ -47,7 +47,7 @@ class AuthController extends Controller
         // Pelanggan tidak boleh "dilempar" ke halaman admin yang tadi dituju
         $request->session()->forget('url.intended');
 
-        return redirect()->route('home')
+        return redirect()->route('customer.home')
             ->with('success', 'Selamat datang, '.Auth::user()->name.'!');
     }
 
@@ -111,7 +111,7 @@ class AuthController extends Controller
 
         $request->session()->forget('url.intended');
 
-        return redirect()->route('home')
+        return redirect()->route('customer.home')
             ->with('success', 'Selamat datang, '.$user->name.'!');
     }
 

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Guest;
 
 use App\Http\Controllers\Controller;
+use App\Models\Category;
 use App\Models\Product;
 use App\Models\Review;
 use Illuminate\Support\Facades\DB;
@@ -36,11 +37,24 @@ class GuestController extends Controller
             ->take(6)
             ->get();
 
-        // ELOQUENT: produk + kategori + semua gambarnya (eager loading, hindari N+1)
+        // ELOQUENT: menu + kategori + gambar + rata-rata rating (eager loading, hindari N+1)
+        // Diurutkan dari rating tertinggi, lalu menu terbaru.
         $data['dataProduct'] = Product::with(['category', 'images'])
+            ->withAvg('reviews', 'rating')
+            ->orderByDesc('reviews_avg_rating')
             ->latest('product_id')
-            ->take(8)
+            ->take(12)
             ->get();
+
+        // ELOQUENT: kategori + jumlah menu (untuk tombol filter)
+        $data['dataCategory'] = Category::withCount('products')->orderBy('name')->get();
+
+        // Angka ringkas di bawah hero (data asli dari database)
+        $data['stat'] = [
+            'menu'   => Product::count(),
+            'order'  => DB::table('orders')->count(),
+            'rating' => round((float) Review::avg('rating'), 1),
+        ];
 
         return view('guest.home', $data);
     }

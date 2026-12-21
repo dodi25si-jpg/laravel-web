@@ -34,6 +34,10 @@
             <li class="nav-item">
               <a class="nav-link nav-link-custom" href="{{ route('admin.dashboard') }}">Dashboard Admin</a>
             </li>
+          @else
+            <li class="nav-item">
+              <a class="nav-link nav-link-custom" href="{{ route('customer.home') }}">Pilih Menu</a>
+            </li>
           @endif
         @endauth
       </ul>
