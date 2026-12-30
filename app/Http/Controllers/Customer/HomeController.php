@@ -15,16 +15,16 @@ class HomeController extends Controller
 {
     public function index()
     {
-        $user     = auth()->user();
+        $user = auth()->user();
         $customer = $user->customerProfile();
 
         $orders = DB::table('orders')->where('customer_id', $customer->customer_id);
 
         // Statistik pesanan milik pelanggan yang login (Query Builder)
         $data['stat'] = [
-            'total'  => (clone $orders)->count(),
+            'total' => (clone $orders)->count(),
             'active' => (clone $orders)->whereIn('status', ['Pending', 'Diproses'])->count(),
-            'spent'  => (clone $orders)->where('status', '!=', 'Dibatalkan')->sum('total_price'),
+            'spent' => (clone $orders)->where('status', '!=', 'Dibatalkan')->sum('total_price'),
         ];
 
         // Pesanan terakhir (JOIN orders + products)

@@ -22,9 +22,9 @@ class OrderController extends Controller
         $base = DB::table('orders')->where('customer_id', $customer->customer_id);
 
         $data['stat'] = [
-            'total'  => (clone $base)->count(),
+            'total' => (clone $base)->count(),
             'active' => (clone $base)->whereIn('status', ['Pending', 'Diproses'])->count(),
-            'done'   => (clone $base)->where('status', 'Selesai')->count(),
+            'done' => (clone $base)->where('status', 'Selesai')->count(),
         ];
 
         $data['dataOrder'] = DB::table('orders')
@@ -50,18 +50,18 @@ class OrderController extends Controller
     {
         $request->validate([
             'product_id' => 'required|exists:products,product_id',
-            'quantity'   => 'required|integer|min:1|max:20',
+            'quantity' => 'required|integer|min:1|max:20',
         ], [
             'product_id.required' => 'Menu belum dipilih.',
-            'product_id.exists'   => 'Menu tidak ditemukan.',
-            'quantity.required'   => 'Jumlah pesanan wajib diisi.',
-            'quantity.integer'    => 'Jumlah pesanan harus berupa angka.',
-            'quantity.min'        => 'Jumlah pesanan minimal 1.',
-            'quantity.max'        => 'Jumlah pesanan maksimal 20 per transaksi.',
+            'product_id.exists' => 'Menu tidak ditemukan.',
+            'quantity.required' => 'Jumlah pesanan wajib diisi.',
+            'quantity.integer' => 'Jumlah pesanan harus berupa angka.',
+            'quantity.min' => 'Jumlah pesanan minimal 1.',
+            'quantity.max' => 'Jumlah pesanan maksimal 20 per transaksi.',
         ]);
 
         $customer = $request->user()->customerProfile();
-        $qty      = (int) $request->quantity;
+        $qty = (int) $request->quantity;
 
         try {
             DB::transaction(function () use ($request, $customer, $qty) {
@@ -80,13 +80,13 @@ class OrderController extends Controller
 
                 DB::table('orders')->insert([
                     'customer_id' => $customer->customer_id,
-                    'product_id'  => $product->product_id,
-                    'quantity'    => $qty,
+                    'product_id' => $product->product_id,
+                    'quantity' => $qty,
                     'total_price' => $product->price * $qty,
-                    'status'      => 'Pending',
-                    'order_date'  => now()->toDateString(),
-                    'created_at'  => now(),
-                    'updated_at'  => now(),
+                    'status' => 'Pending',
+                    'order_date' => now()->toDateString(),
+                    'created_at' => now(),
+                    'updated_at' => now(),
                 ]);
             });
         } catch (RuntimeException $e) {

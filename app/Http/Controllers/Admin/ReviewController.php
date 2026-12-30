@@ -17,9 +17,9 @@ class ReviewController extends Controller
     {
         return [
             'customer_id' => 'required|exists:customers,customer_id',
-            'product_id'  => 'required|exists:products,product_id',
-            'rating'      => 'required|integer|between:1,5',
-            'comment'     => 'nullable|string|max:500',
+            'product_id' => 'required|exists:products,product_id',
+            'rating' => 'required|integer|between:1,5',
+            'comment' => 'nullable|string|max:500',
         ];
     }
 
@@ -27,10 +27,10 @@ class ReviewController extends Controller
     {
         return [
             'customer_id.required' => 'Customer wajib dipilih.',
-            'product_id.required'  => 'Produk wajib dipilih.',
-            'rating.required'      => 'Rating wajib diisi.',
-            'rating.between'       => 'Rating harus antara 1 sampai 5.',
-            'comment.max'          => 'Komentar maksimal 500 karakter.',
+            'product_id.required' => 'Produk wajib dipilih.',
+            'rating.required' => 'Rating wajib diisi.',
+            'rating.between' => 'Rating harus antara 1 sampai 5.',
+            'comment.max' => 'Komentar maksimal 500 karakter.',
         ];
     }
 
@@ -38,13 +38,15 @@ class ReviewController extends Controller
     public function index()
     {
         $data['dataReview'] = Review::with(['customer', 'product'])->latest()->get();
+
         return view('admin.review.index', $data);
     }
 
     public function create()
     {
         $data['dataCustomer'] = Customer::orderBy('first_name')->get();
-        $data['dataProduct']  = Product::orderBy('name')->get();
+        $data['dataProduct'] = Product::orderBy('name')->get();
+
         return view('admin.review.create', $data);
     }
 
@@ -60,9 +62,10 @@ class ReviewController extends Controller
 
     public function edit(string $id)
     {
-        $data['dataReview']   = Review::findOrFail($id);
+        $data['dataReview'] = Review::findOrFail($id);
         $data['dataCustomer'] = Customer::orderBy('first_name')->get();
-        $data['dataProduct']  = Product::orderBy('name')->get();
+        $data['dataProduct'] = Product::orderBy('name')->get();
+
         return view('admin.review.edit', $data);
     }
 

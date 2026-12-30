@@ -23,12 +23,12 @@ return new class extends Migration
             $table->timestamps();
 
             $table->foreign('customer_id')
-                  ->references('customer_id')->on('customers')
-                  ->restrictOnDelete();
+                ->references('customer_id')->on('customers')
+                ->restrictOnDelete();
 
             $table->foreign('product_id')
-                  ->references('product_id')->on('products')
-                  ->restrictOnDelete();
+                ->references('product_id')->on('products')
+                ->restrictOnDelete();
         });
     }
 

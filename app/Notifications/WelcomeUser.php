@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Notifications;
 
 use Illuminate\Bus\Queueable;
@@ -44,15 +45,15 @@ class WelcomeUser extends Notification
         $expire = config('auth.passwords.'.config('auth.defaults.passwords').'.expire');
 
         return (new MailMessage)
-            ->subject('Selamat Datang, ' . $notifiable->name . '!')
-            ->greeting('Halo, ' . $notifiable->name . '!')
+            ->subject('Selamat Datang, '.$notifiable->name.'!')
+            ->greeting('Halo, '.$notifiable->name.'!')
             ->line('Akun Anda berhasil dibuat pada Sistem Management.')
             ->line('Berikut informasi akun Anda:')
-            ->line('Nama: ' . $notifiable->name)
-            ->line('Email: ' . $notifiable->email)
+            ->line('Nama: '.$notifiable->name)
+            ->line('Email: '.$notifiable->email)
             ->line('Klik tombol di bawah ini untuk mengatur (reset) password akun Anda.')
             ->action('Reset Password', $resetUrl)
-            ->line('Tautan ini berlaku selama ' . $expire . ' menit.')
+            ->line('Tautan ini berlaku selama '.$expire.' menit.')
             ->line('Jika Anda tidak merasa membuat akun ini, abaikan email ini.')
             ->salutation('Salam, Sistem Management');
     }

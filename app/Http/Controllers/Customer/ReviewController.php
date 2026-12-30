@@ -14,12 +14,12 @@ class ReviewController extends Controller
     {
         $request->validate([
             'product_id' => 'required|exists:products,product_id',
-            'rating'     => 'required|integer|between:1,5',
-            'comment'    => 'nullable|string|max:500',
+            'rating' => 'required|integer|between:1,5',
+            'comment' => 'nullable|string|max:500',
         ], [
             'rating.required' => 'Pilih rating bintang terlebih dahulu.',
-            'rating.between'  => 'Rating harus antara 1 sampai 5.',
-            'comment.max'     => 'Komentar maksimal 500 karakter.',
+            'rating.between' => 'Rating harus antara 1 sampai 5.',
+            'comment.max' => 'Komentar maksimal 500 karakter.',
         ]);
 
         $customer = $request->user()->customerProfile();

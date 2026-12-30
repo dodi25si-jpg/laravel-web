@@ -51,8 +51,8 @@ class GuestController extends Controller
 
         // Angka ringkas di bawah hero (data asli dari database)
         $data['stat'] = [
-            'menu'   => Product::count(),
-            'order'  => DB::table('orders')->count(),
+            'menu' => Product::count(),
+            'order' => DB::table('orders')->count(),
             'rating' => round((float) Review::avg('rating'), 1),
         ];
 

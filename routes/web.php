@@ -1,22 +1,22 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\QuestionController;
 use App\Http\Controllers\Admin\AdminController;
-use App\Http\Controllers\Guest\GuestController;
-use App\Http\Controllers\Guest\AuthController;
-use App\Http\Controllers\Guest\PasswordResetController;
-use App\Http\Controllers\Admin\ProductController;
-use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\CategoryController;
-use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\CustomerController;
 use App\Http\Controllers\Admin\OrderController;
-use App\Http\Controllers\Admin\ReviewController;
+use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ProfileController;
+use App\Http\Controllers\Admin\ReviewController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Customer\HomeController as CustomerHomeController;
 use App\Http\Controllers\Customer\MenuController as CustomerMenuController;
 use App\Http\Controllers\Customer\OrderController as CustomerOrderController;
 use App\Http\Controllers\Customer\ReviewController as CustomerReviewController;
+use App\Http\Controllers\Guest\AuthController;
+use App\Http\Controllers\Guest\GuestController;
+use App\Http\Controllers\Guest\PasswordResetController;
+use App\Http\Controllers\QuestionController;
+use Illuminate\Support\Facades\Route;
 
 // Route untuk menampilkan halaman utama/form (GET)
 Route::get('/home', function () {
@@ -38,10 +38,10 @@ Route::get('/about', function () {
     return view('halaman-about');
 });
 
-Route::get('/mahasiswa/{profil}', function ( $profil) {
-    if($profil== 'detail'){
+Route::get('/mahasiswa/{profil}', function ($profil) {
+    if ($profil == 'detail') {
         return view('halaman-mahasiswa-profil');
-    } else if($profil== 'profil'){
+    } elseif ($profil == 'profil') {
         return view('halaman-mahasiswa-profil');
     }
 
@@ -52,7 +52,7 @@ Route::get('/welcome', function () {
     return view('welcome');
 });
 
-//guest (partial view) - Home, Login, Register
+// guest (partial view) - Home, Login, Register
 Route::get('/', [GuestController::class, 'index'])->name('home');
 Route::get('/Guest', fn () => redirect('/'));
 
@@ -81,13 +81,13 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile/photo', [ProfileController::class, 'updatePhoto'])->name('profile.photo');
 
-    //admin - CRUD (Product, Category, Customer, User)
+    // admin - CRUD (Product, Category, Customer, User)
     Route::resource('product', ProductController::class)->except('show');
     Route::resource('category', CategoryController::class)->except('show');
     Route::resource('customer', CustomerController::class)->except('show');
     Route::resource('user', UserController::class)->except('show');
 
-    //admin - CRUD baru (tugas Eloquent vs Query Builder)
+    // admin - CRUD baru (tugas Eloquent vs Query Builder)
     Route::resource('order', OrderController::class)->except('show');   // Query Builder
     Route::resource('review', ReviewController::class)->except('show'); // Eloquent
 });

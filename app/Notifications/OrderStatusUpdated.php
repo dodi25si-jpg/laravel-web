@@ -38,20 +38,20 @@ class OrderStatusUpdated extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         $mail = (new MailMessage)
-            ->subject('Status Pesanan #' . $this->orderId . ' : ' . $this->newStatus)
-            ->greeting('Halo, ' . $this->customerName . '!')
+            ->subject('Status Pesanan #'.$this->orderId.' : '.$this->newStatus)
+            ->greeting('Halo, '.$this->customerName.'!')
             ->line('Status pesanan Anda telah diperbarui.')
-            ->line('Pesanan: #' . $this->orderId)
-            ->line('Menu: ' . $this->productName . ' x ' . $this->quantity)
-            ->line('Total: Rp ' . number_format((float) $this->totalPrice, 0, ',', '.'))
-            ->line('Status: ' . $this->oldStatus . ' → ' . $this->newStatus);
+            ->line('Pesanan: #'.$this->orderId)
+            ->line('Menu: '.$this->productName.' x '.$this->quantity)
+            ->line('Total: Rp '.number_format((float) $this->totalPrice, 0, ',', '.'))
+            ->line('Status: '.$this->oldStatus.' → '.$this->newStatus);
 
         // Pesan tambahan sesuai status baru
         $mail->line(match ($this->newStatus) {
-            'Diproses'   => 'Pesanan Anda sedang kami siapkan.',
-            'Selesai'    => 'Pesanan Anda sudah selesai. Selamat menikmati!',
+            'Diproses' => 'Pesanan Anda sedang kami siapkan.',
+            'Selesai' => 'Pesanan Anda sudah selesai. Selamat menikmati!',
             'Dibatalkan' => 'Mohon maaf, pesanan Anda dibatalkan. Hubungi kami jika ada pertanyaan.',
-            default      => 'Pesanan Anda menunggu untuk diproses.',
+            default => 'Pesanan Anda menunggu untuk diproses.',
         });
 
         return $mail->salutation('Salam, Sistem Management');
@@ -60,7 +60,7 @@ class OrderStatusUpdated extends Notification
     public function toArray(object $notifiable): array
     {
         return [
-            'order_id'   => $this->orderId,
+            'order_id' => $this->orderId,
             'old_status' => $this->oldStatus,
             'new_status' => $this->newStatus,
         ];

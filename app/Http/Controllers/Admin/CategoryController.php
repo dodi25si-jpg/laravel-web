@@ -11,6 +11,7 @@ class CategoryController extends Controller
     public function index()
     {
         $data['dataCategory'] = Category::withCount('products')->get();
+
         return view('admin.category.index', $data);
     }
 
@@ -22,7 +23,7 @@ class CategoryController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'name'        => 'required|string|max:100|unique:categories,name',
+            'name' => 'required|string|max:100|unique:categories,name',
             'description' => 'nullable|string',
         ]);
 
@@ -37,6 +38,7 @@ class CategoryController extends Controller
     public function edit(string $id)
     {
         $data['dataCategory'] = Category::findOrFail($id);
+
         return view('admin.category.edit', $data);
     }
 
@@ -45,7 +47,7 @@ class CategoryController extends Controller
         $category = Category::findOrFail($id);
 
         $request->validate([
-            'name'        => 'required|string|max:100|unique:categories,name,' . $category->category_id . ',category_id',
+            'name' => 'required|string|max:100|unique:categories,name,'.$category->category_id.',category_id',
             'description' => 'nullable|string',
         ]);
 

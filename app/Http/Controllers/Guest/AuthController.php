@@ -22,11 +22,11 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         $credentials = $request->validate([
-            'email'    => 'required|email',
+            'email' => 'required|email',
             'password' => 'required',
         ], [
-            'email.required'    => 'Email wajib diisi.',
-            'email.email'       => 'Format email tidak valid.',
+            'email.required' => 'Email wajib diisi.',
+            'email.email' => 'Format email tidak valid.',
             'password.required' => 'Password wajib diisi.',
         ]);
 
@@ -50,7 +50,6 @@ class AuthController extends Controller
         return redirect()->route('customer.home')
             ->with('success', 'Selamat datang, '.Auth::user()->name.'!');
     }
-
 
     /**
      * Langkah 1 Login Google: arahkan browser ke halaman login Google (GET /auth/redirect-google).
@@ -87,12 +86,12 @@ class AuthController extends Controller
 
         if (! $user) {
             $user = User::create([
-                'name'     => $googleUser->getName() ?: $email,
-                'email'    => $email,
+                'name' => $googleUser->getName() ?: $email,
+                'email' => $email,
                 // Akun Google tidak punya password lokal; diisi acak (otomatis di-hash oleh cast 'hashed').
                 'password' => Str::random(40),
                 // Role SELALU customer untuk pendaftaran publik
-                'role'     => User::ROLE_CUSTOMER,
+                'role' => User::ROLE_CUSTOMER,
             ]);
 
             // Email dari Google sudah diverifikasi oleh Google
@@ -134,25 +133,25 @@ class AuthController extends Controller
     public function register(Request $request)
     {
         $request->validate([
-            'name'     => 'required|string|max:100',
-            'email'    => 'required|email|max:255|unique:users,email',
+            'name' => 'required|string|max:100',
+            'email' => 'required|email|max:255|unique:users,email',
             'password' => 'required|min:8|confirmed',
         ], [
-            'name.required'      => 'Nama wajib diisi.',
-            'email.required'     => 'Email wajib diisi.',
-            'email.email'        => 'Format email tidak valid.',
-            'email.unique'       => 'Email sudah terdaftar.',
-            'password.required'  => 'Password wajib diisi.',
-            'password.min'       => 'Password minimal 8 karakter.',
+            'name.required' => 'Nama wajib diisi.',
+            'email.required' => 'Email wajib diisi.',
+            'email.email' => 'Format email tidak valid.',
+            'email.unique' => 'Email sudah terdaftar.',
+            'password.required' => 'Password wajib diisi.',
+            'password.min' => 'Password minimal 8 karakter.',
             'password.confirmed' => 'Konfirmasi password tidak sama dengan password.',
         ]);
 
         $user = User::create([
-            'name'     => $request->name,
-            'email'    => $request->email,
+            'name' => $request->name,
+            'email' => $request->email,
             'password' => Hash::make($request->password),
             // Role SELALU customer untuk pendaftaran publik, tidak diambil dari input form
-            'role'     => User::ROLE_CUSTOMER,
+            'role' => User::ROLE_CUSTOMER,
         ]);
 
         // EMAIL #1: kirim email selamat datang + link reset password.

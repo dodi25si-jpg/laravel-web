@@ -13,6 +13,7 @@ class ProfileController extends Controller
     public function edit()
     {
         $data['user'] = Auth::user();
+
         return view('admin.profile.edit', $data);
     }
 
@@ -23,9 +24,9 @@ class ProfileController extends Controller
             'photo' => 'required|image|mimes:jpg,jpeg,png,webp|max:2048',
         ], [
             'photo.required' => 'Pilih file foto terlebih dahulu.',
-            'photo.image'    => 'File foto harus berupa gambar.',
-            'photo.mimes'    => 'Foto harus berformat JPG, JPEG, PNG, atau WEBP.',
-            'photo.max'      => 'Ukuran foto maksimal 2 MB.',
+            'photo.image' => 'File foto harus berupa gambar.',
+            'photo.mimes' => 'Foto harus berformat JPG, JPEG, PNG, atau WEBP.',
+            'photo.max' => 'Ukuran foto maksimal 2 MB.',
         ]);
 
         $user = Auth::user();

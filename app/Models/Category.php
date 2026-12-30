@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Category extends Model
 {
     protected $table = 'categories';
+
     protected $primaryKey = 'category_id';
 
     protected $fillable = [
@@ -20,8 +21,8 @@ class Category extends Model
         return match (strtolower($this->name)) {
             'makanan' => '🍛',
             'minuman' => '🥤',
-            'snack'   => '🍟',
-            default   => '🍽️',
+            'snack' => '🍟',
+            default => '🍽️',
         };
     }
 

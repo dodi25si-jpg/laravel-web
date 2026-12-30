@@ -29,7 +29,7 @@ class PasswordResetController extends Controller
             'email' => 'required|email',
         ], [
             'email.required' => 'Email wajib diisi.',
-            'email.email'    => 'Format email tidak valid.',
+            'email.email' => 'Format email tidak valid.',
         ]);
 
         $status = Password::sendResetLink($request->only('email'));
@@ -55,14 +55,14 @@ class PasswordResetController extends Controller
     public function reset(Request $request)
     {
         $request->validate([
-            'token'    => 'required',
-            'email'    => 'required|email',
+            'token' => 'required',
+            'email' => 'required|email',
             'password' => 'required|min:8|confirmed',
         ], [
-            'email.required'     => 'Email wajib diisi.',
-            'email.email'        => 'Format email tidak valid.',
-            'password.required'  => 'Password baru wajib diisi.',
-            'password.min'       => 'Password baru minimal 8 karakter.',
+            'email.required' => 'Email wajib diisi.',
+            'email.email' => 'Format email tidak valid.',
+            'password.required' => 'Password baru wajib diisi.',
+            'password.min' => 'Password baru minimal 8 karakter.',
             'password.confirmed' => 'Konfirmasi password tidak sama dengan password baru.',
         ]);
 
@@ -71,7 +71,7 @@ class PasswordResetController extends Controller
             function (User $user, string $password) {
                 // cast 'hashed' pada model User akan meng-hash password otomatis
                 $user->forceFill([
-                    'password'       => $password,
+                    'password' => $password,
                     'remember_token' => Str::random(60),
                 ])->save();
 

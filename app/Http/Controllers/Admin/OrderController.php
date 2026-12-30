@@ -3,10 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Notifications\OrderStatusUpdated;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
-use App\Notifications\OrderStatusUpdated;
 use Throwable;
 
 /**
@@ -20,10 +20,10 @@ class OrderController extends Controller
     {
         return [
             'customer_id' => 'required|exists:customers,customer_id',
-            'product_id'  => 'required|exists:products,product_id',
-            'quantity'    => 'required|integer|min:1',
-            'order_date'  => 'required|date',
-            'status'      => 'required|in:' . implode(',', self::STATUSES),
+            'product_id' => 'required|exists:products,product_id',
+            'quantity' => 'required|integer|min:1',
+            'order_date' => 'required|date',
+            'status' => 'required|in:'.implode(',', self::STATUSES),
         ];
     }
 
@@ -31,11 +31,11 @@ class OrderController extends Controller
     {
         return [
             'customer_id.required' => 'Customer wajib dipilih.',
-            'product_id.required'  => 'Produk wajib dipilih.',
-            'quantity.required'    => 'Jumlah wajib diisi.',
-            'quantity.min'         => 'Jumlah minimal 1.',
-            'order_date.required'  => 'Tanggal pesanan wajib diisi.',
-            'status.in'            => 'Status tidak valid.',
+            'product_id.required' => 'Produk wajib dipilih.',
+            'quantity.required' => 'Jumlah wajib diisi.',
+            'quantity.min' => 'Jumlah minimal 1.',
+            'order_date.required' => 'Tanggal pesanan wajib diisi.',
+            'status.in' => 'Status tidak valid.',
         ];
     }
 
@@ -44,8 +44,8 @@ class OrderController extends Controller
     {
         return [
             'dataCustomer' => DB::table('customers')->orderBy('first_name')->get(),
-            'dataProduct'  => DB::table('products')->orderBy('name')->get(),
-            'statuses'     => self::STATUSES,
+            'dataProduct' => DB::table('products')->orderBy('name')->get(),
+            'statuses' => self::STATUSES,
         ];
     }
 
@@ -81,13 +81,13 @@ class OrderController extends Controller
 
         DB::table('orders')->insert([
             'customer_id' => $request->customer_id,
-            'product_id'  => $request->product_id,
-            'quantity'    => $request->quantity,
+            'product_id' => $request->product_id,
+            'quantity' => $request->quantity,
             'total_price' => $product->price * $request->quantity,
-            'status'      => $request->status,
-            'order_date'  => $request->order_date,
-            'created_at'  => now(),
-            'updated_at'  => now(),
+            'status' => $request->status,
+            'order_date' => $request->order_date,
+            'created_at' => now(),
+            'updated_at' => now(),
         ]);
 
         return redirect()->route('order.index')->with('success', 'Penambahan Data Berhasil!');
@@ -113,12 +113,12 @@ class OrderController extends Controller
 
         DB::table('orders')->where('order_id', $id)->update([
             'customer_id' => $request->customer_id,
-            'product_id'  => $request->product_id,
-            'quantity'    => $request->quantity,
+            'product_id' => $request->product_id,
+            'quantity' => $request->quantity,
             'total_price' => $product->price * $request->quantity,
-            'status'      => $request->status,
-            'order_date'  => $request->order_date,
-            'updated_at'  => now(),
+            'status' => $request->status,
+            'order_date' => $request->order_date,
+            'updated_at' => now(),
         ]);
 
         // EMAIL #2 (kondisi custom): kirim email ke pelanggan HANYA jika status pesanan berubah.
@@ -139,7 +139,7 @@ class OrderController extends Controller
                 ->join('products', 'orders.product_id', '=', 'products.product_id')
                 ->where('orders.order_id', $id)
                 ->select('orders.*', 'customers.first_name', 'customers.last_name',
-                         'customers.email', 'products.name as product_name')
+                    'customers.email', 'products.name as product_name')
                 ->first();
 
             Notification::route('mail', [$order->email => trim($order->first_name.' '.$order->last_name)])

@@ -21,12 +21,12 @@ return new class extends Migration
             $table->timestamps();
 
             $table->foreign('customer_id')
-                  ->references('customer_id')->on('customers')
-                  ->cascadeOnDelete();
+                ->references('customer_id')->on('customers')
+                ->cascadeOnDelete();
 
             $table->foreign('product_id')
-                  ->references('product_id')->on('products')
-                  ->cascadeOnDelete();
+                ->references('product_id')->on('products')
+                ->cascadeOnDelete();
         });
     }
 

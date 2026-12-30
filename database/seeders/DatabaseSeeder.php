@@ -92,7 +92,7 @@ class DatabaseSeeder extends Seeder
         $budi = Customer::where('email', 'budi@example.com')->first();
         $siti = Customer::where('email', 'siti@example.com')->first();
         $nasi = Product::where('name', 'Nasi Goreng')->first();
-        $teh  = Product::where('name', 'Es Teh Manis')->first();
+        $teh = Product::where('name', 'Es Teh Manis')->first();
         $keripik = Product::where('name', 'Keripik Singkong')->first();
 
         // Pesanan (insert pakai Query Builder, sama seperti OrderController)
@@ -139,8 +139,8 @@ class DatabaseSeeder extends Seeder
         );
 
         if (DB::table('orders')->where('customer_id', $demo->customer_id)->count() === 0) {
-            $ayam  = Product::where('name', 'Ayam Geprek')->first();
-            $kopi  = Product::where('name', 'Kopi Susu Gula Aren')->first();
+            $ayam = Product::where('name', 'Ayam Geprek')->first();
+            $kopi = Product::where('name', 'Kopi Susu Gula Aren')->first();
             $donat = Product::where('name', 'Donat Mini')->first();
 
             DB::table('orders')->insert([

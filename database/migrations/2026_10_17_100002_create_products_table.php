@@ -17,9 +17,9 @@ return new class extends Migration
             $table->timestamps();
 
             $table->foreign('category_id')
-                  ->references('category_id')
-                  ->on('categories')
-                  ->restrictOnDelete();
+                ->references('category_id')
+                ->on('categories')
+                ->restrictOnDelete();
         });
     }
 

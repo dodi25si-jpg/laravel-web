@@ -19,9 +19,9 @@ return new class extends Migration
             $table->timestamps();
 
             $table->foreign('product_id')
-                  ->references('product_id')
-                  ->on('products')
-                  ->cascadeOnDelete();
+                ->references('product_id')
+                ->on('products')
+                ->cascadeOnDelete();
         });
     }
 
