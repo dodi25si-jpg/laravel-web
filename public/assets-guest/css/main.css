@@ -315,7 +315,14 @@ h1, h2, h3, h4, h5 { color: var(--dark-color); }
 .star-rating label:hover, .star-rating label:hover ~ label, .star-rating input:checked ~ label { color: #f59e0b; }
 
 /* ---------- Halaman auth ---------- */
-.auth-wrapper { background: radial-gradient(circle at 90% 0%, rgba(253, 186, 116, .45), transparent 45%), var(--bg-light) !important; }
+.auth-wrapper { min-height: calc(100vh - 170px); display: flex; align-items: center; padding: 3rem 0; background: radial-gradient(circle at 90% 0%, rgba(253, 186, 116, .45), transparent 45%), var(--bg-light) !important; }
+.auth-card { background: #fff; border: 1px solid var(--border-color); border-radius: 24px; padding: 2.25rem; box-shadow: 0 20px 40px rgba(28, 25, 23, .08); }
+.auth-card h2 { font-weight: 800; color: var(--dark-color); }
+.auth-card .form-control { border-radius: 12px; padding: .7rem 1rem; }
+.auth-card .input-group-text { border-radius: 12px 0 0 12px; background: var(--primary-soft); color: var(--primary-hover); border-color: #dee2e6; }
+.auth-card .input-group .form-control { border-radius: 0 12px 12px 0; }
+.btn-auth { background: var(--primary-color); color: #fff; font-weight: 700; border-radius: 50px; padding: .75rem; box-shadow: 0 8px 20px rgba(249, 115, 22, .25); }
+.btn-auth:hover { background: var(--primary-hover); color: #fff; }
 
 /* ---------- Utilitas ---------- */
 @media (min-width: 768px) { .border-end-md { border-right: 1px solid var(--border-color); } }

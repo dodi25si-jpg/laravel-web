@@ -50,6 +50,7 @@
   </div>
 </section>
 
+@push('scripts')
 <script>
   document.querySelectorAll('#menuFilter .cat-chip').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -62,3 +63,4 @@
     });
   });
 </script>
+@endpush
