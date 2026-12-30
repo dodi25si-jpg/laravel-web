@@ -71,7 +71,8 @@ class DatabaseSeeder extends Seeder
                 ['category_id' => $kategori[$kat], 'description' => $deskripsi, 'price' => $harga, 'stock' => $stok]
             );
 
-            // Gambar bawaan: public/assets-guest/menu/{slug}.svg (bisa diganti foto asli lewat menu Produk di admin)
+            // Gambar bawaan: public/assets-guest/menu/{slug}.svg.
+            // Foto asli: taruh {slug}.jpg di folder yang sama (lihat ProductImage::url()).
             if ($produk->images()->count() === 0) {
                 $produk->images()->create(['path' => 'assets-guest/menu/'.$gambar.'.svg']);
             }

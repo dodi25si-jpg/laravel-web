@@ -21,7 +21,10 @@ class ProductImage extends Model
     {
         // Gambar bawaan menu (seeder) ada di public/assets-guest/menu, bukan di storage
         if (str_starts_with($this->path, 'assets-guest/')) {
-            return asset($this->path);
+            // Kalau ada foto asli (.jpg) dengan nama yang sama, pakai itu daripada ilustrasi .svg
+            $foto = preg_replace('/\.svg$/', '.jpg', $this->path);
+
+            return asset(is_file(public_path($foto)) ? $foto : $this->path);
         }
 
         return asset('storage/'.$this->path);
