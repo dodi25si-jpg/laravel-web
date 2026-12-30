@@ -103,12 +103,12 @@ h1, h2, h3, h4, h5 { color: var(--dark-color); }
 .btn-pill-outline:hover { border-color: var(--primary-color); color: var(--primary-hover); }
 
 /* ---------- Hero (guest) ---------- */
+/* Foto makanan sebagai background. Gradasi di atasnya menjaga teks di kiri tetap terbaca. */
 .hero-section {
-  position: relative; overflow: hidden;
-  padding: 5rem 0 6.5rem;
+  display: flex; align-items: center; min-height: 600px; padding: 4rem 0;
   background:
-    radial-gradient(circle at 85% 10%, rgba(253, 186, 116, .55), transparent 45%),
-    radial-gradient(circle at 5% 90%, rgba(254, 215, 170, .6), transparent 40%),
+    linear-gradient(90deg, rgba(255, 244, 230, .95) 0%, rgba(255, 244, 230, .75) 30%, rgba(255, 244, 230, 0) 55%),
+    url('../images/hero-geprek.jpg') right center / cover no-repeat,
     var(--bg-light);
 }
 .hero-badge {
@@ -123,25 +123,16 @@ h1, h2, h3, h4, h5 { color: var(--dark-color); }
 .hero-title .hl { color: var(--primary-color); position: relative; white-space: nowrap; }
 .hero-desc { font-size: 1.08rem; max-width: 540px; margin-bottom: 2rem; }
 
-.hero-plate { position: relative; max-width: 420px; margin: 0 auto; aspect-ratio: 1; }
-.hero-plate .plate {
-  position: absolute; inset: 6%; border-radius: 50%;
-  background: radial-gradient(circle at 30% 25%, #fff, #ffedd5 70%);
-  box-shadow: 0 30px 60px rgba(249, 115, 22, .25), inset 0 0 0 14px rgba(255, 255, 255, .7);
-  display: flex; align-items: center; justify-content: center; font-size: clamp(6rem, 16vw, 9.5rem);
-  animation: floaty 6s ease-in-out infinite;
+
+/* Layar kecil: teks di atas, foto di bawah */
+@media (max-width: 991px) {
+  .hero-section {
+    align-items: flex-start; min-height: 0; padding: 3rem 0 75vw;
+    background:
+      url('../images/hero-geprek.jpg') right bottom / 140% auto no-repeat,
+      #fdecd8;
+  }
 }
-.hero-chip {
-  position: absolute; background: #fff; border-radius: 16px; padding: 10px 16px;
-  box-shadow: var(--shadow-md); font-weight: 700; font-size: .85rem; color: var(--dark-color);
-  display: flex; align-items: center; gap: 8px; animation: floaty 5s ease-in-out infinite;
-}
-.hero-chip small { display: block; font-weight: 500; color: var(--body-color); font-size: .72rem; }
-.hero-chip .em { font-size: 1.5rem; }
-.hero-chip.c1 { top: 6%; left: -4%; animation-delay: -1s; }
-.hero-chip.c2 { bottom: 12%; left: -8%; animation-delay: -2.5s; }
-.hero-chip.c3 { top: 38%; right: -6%; animation-delay: -4s; }
-@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
 
 /* ---------- Statistik ---------- */
 .stats-container {
@@ -330,7 +321,6 @@ h1, h2, h3, h4, h5 { color: var(--dark-color); }
 @media (min-width: 768px) { .border-end-md { border-right: 1px solid var(--border-color); } }
 @media (max-width: 575px) {
   .customer-hero { padding: 1.8rem 1.4rem; }
-  .hero-chip.c1, .hero-chip.c2, .hero-chip.c3 { transform: scale(.85); }
 }
 
 /* ---------- Carousel di dalam kartu menu (produk dengan banyak gambar) ---------- */

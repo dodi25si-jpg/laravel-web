@@ -6,8 +6,8 @@
   <!-- ===== Hero ===== -->
   <section class="hero-section">
     <div class="container">
-      <div class="row align-items-center g-5">
-        <div class="col-lg-6">
+      <div class="row">
+        <div class="col-lg-6 col-xl-5">
           <span class="hero-badge"><i class="bi bi-lightning-charge-fill"></i> Pesan tanpa antre, langsung dari HP</span>
           <h1 class="hero-title">Lapar? Pesan di <span class="hl">Kantinku</span> aja!</h1>
           <p class="hero-desc">
@@ -27,35 +27,29 @@
           </div>
         </div>
 
-        <div class="col-lg-6">
-          <div class="hero-plate">
-            <div class="plate">🍛</div>
-            <div class="hero-chip c1"><span class="em">🥤</span><div>Es Teh Manis<small>Rp 5.000</small></div></div>
-            <div class="hero-chip c2"><span class="em">⭐</span><div>Rating {{ $stat['rating'] ?: '4.8' }}<small>dari ulasan pelanggan</small></div></div>
-            <div class="hero-chip c3"><span class="em">⚡</span><div>Cepat &amp; Praktis<small>pantau status pesanan</small></div></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Statistik (data asli dari database) -->
-      <div class="stats-container">
-        <div class="row text-center g-4">
-          <div class="col-md-4 border-end-md">
-            <div class="stat-item-number">{{ $stat['menu'] }}+</div>
-            <p class="stat-item-label">Menu makanan, minuman &amp; snack</p>
-          </div>
-          <div class="col-md-4 border-end-md">
-            <div class="stat-item-number">{{ $stat['order'] }}</div>
-            <p class="stat-item-label">Pesanan telah dibuat pelanggan</p>
-          </div>
-          <div class="col-md-4">
-            <div class="stat-item-number">{{ $stat['rating'] ?: '-' }} <small class="fs-6">/ 5</small></div>
-            <p class="stat-item-label">Rata-rata rating dari pelanggan</p>
-          </div>
-        </div>
       </div>
     </div>
   </section>
+
+  <!-- Statistik (data asli dari database) -->
+  <div class="container">
+    <div class="stats-container">
+      <div class="row text-center g-4">
+        <div class="col-md-4 border-end-md">
+          <div class="stat-item-number">{{ $stat['menu'] }}+</div>
+          <p class="stat-item-label">Menu makanan, minuman &amp; snack</p>
+        </div>
+        <div class="col-md-4 border-end-md">
+          <div class="stat-item-number">{{ $stat['order'] }}</div>
+          <p class="stat-item-label">Pesanan telah dibuat pelanggan</p>
+        </div>
+        <div class="col-md-4">
+          <div class="stat-item-number">{{ $stat['rating'] ?: '-' }} <small class="fs-6">/ 5</small></div>
+          <p class="stat-item-label">Rata-rata rating dari pelanggan</p>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- ===== Menu (komponen x-product-card) ===== -->
   @include('guest.partials._product-list', ['dataProduct' => $dataProduct, 'dataCategory' => $dataCategory])
