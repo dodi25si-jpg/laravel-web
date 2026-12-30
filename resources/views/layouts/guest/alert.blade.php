@@ -1,3 +1,5 @@
+{{-- Hanya dirender kalau ada pesan, supaya tidak muncul jarak kosong di bawah navbar --}}
+@if (session('success') || session('error') || $errors->any())
 <div class="container pt-3">
   @if (session('success'))
     <div class="alert alert-success alert-dismissible fade show" role="alert">
@@ -25,3 +27,4 @@
     </div>
   @endif
 </div>
+@endif

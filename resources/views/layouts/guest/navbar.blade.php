@@ -21,14 +21,6 @@
         <li class="nav-item">
           <a class="nav-link nav-link-custom" href="{{ url('/') }}#ulasan">Ulasan</a>
         </li>
-        @guest
-          <li class="nav-item">
-            <a class="nav-link nav-link-custom {{ request()->is('auth') ? 'active' : '' }}" href="{{ url('/auth') }}">Login</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link nav-link-custom {{ request()->is('register') ? 'active' : '' }}" href="{{ url('/register') }}">Register</a>
-          </li>
-        @endguest
         @auth
           @if (auth()->user()->isAdmin())
             <li class="nav-item">
