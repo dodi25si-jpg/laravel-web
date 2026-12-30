@@ -105,11 +105,12 @@ h1, h2, h3, h4, h5 { color: var(--dark-color); }
 /* ---------- Hero (guest) ---------- */
 /* Foto makanan sebagai background. Gradasi di atasnya menjaga teks di kiri tetap terbaca. */
 .hero-section {
-  display: flex; align-items: center; min-height: 600px; padding: 4rem 0;
+  display: flex; align-items: center; height: 600px; padding: 3rem 0;
+  /* Foto setinggi section (tidak terpotong), menempel di kanan. Sisa ruang kiri diisi warna krem. */
   background:
-    linear-gradient(90deg, rgba(255, 244, 230, .95) 0%, rgba(255, 244, 230, .75) 30%, rgba(255, 244, 230, 0) 55%),
-    url('../images/hero-geprek.jpg') right center / cover no-repeat,
-    var(--bg-light);
+    linear-gradient(90deg, #fdecd8 calc(100% - 1060px), rgba(253, 236, 216, 0) calc(100% - 760px)),
+    url('../images/hero-geprek.jpg') right center / auto 100% no-repeat,
+    #fdecd8;
 }
 .hero-badge {
   display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; margin-bottom: 1.2rem;
@@ -124,10 +125,20 @@ h1, h2, h3, h4, h5 { color: var(--dark-color); }
 .hero-desc { font-size: 1.08rem; max-width: 540px; margin-bottom: 2rem; }
 
 
+/* Laptop kecil: gradasi diperlebar supaya teks tidak bertabrakan dengan foto */
+@media (min-width: 992px) and (max-width: 1299px) {
+  .hero-section {
+    background:
+      linear-gradient(90deg, #fdecd8 30%, rgba(253, 236, 216, .85) 48%, rgba(253, 236, 216, 0) 68%),
+      url('../images/hero-geprek.jpg') right center / auto 100% no-repeat,
+      #fdecd8;
+  }
+}
+
 /* Layar kecil: teks di atas, foto di bawah */
 @media (max-width: 991px) {
   .hero-section {
-    align-items: flex-start; min-height: 0; padding: 3rem 0 75vw;
+    align-items: flex-start; height: auto; padding: 3rem 0 84vw;
     background:
       url('../images/hero-geprek.jpg') right bottom / 140% auto no-repeat,
       #fdecd8;
