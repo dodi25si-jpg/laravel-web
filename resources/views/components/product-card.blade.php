@@ -35,6 +35,8 @@
       </div>
     @elseif ($first)
       <img src="{{ $first->url() }}" alt="{{ $product->name }}" loading="lazy">
+    @elseif (is_file(public_path($default = 'assets-guest/menu/'.\Illuminate\Support\Str::slug($product->name).'.jpg')))
+      <img src="{{ asset($default) }}" alt="{{ $product->name }}" loading="lazy">
     @else
       <div class="no-img"><i class="bi bi-image"></i></div>
     @endif

@@ -33,6 +33,7 @@
 
   {{-- modal pesan menu (dipakai semua halaman pelanggan) --}}
   @include('customer.partials._order-modal')
+  @include('layouts.notify')
 </body>
 
 </html>

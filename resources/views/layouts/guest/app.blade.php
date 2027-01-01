@@ -37,6 +37,7 @@
   @if (auth()->check() && auth()->user()->isCustomer())
     @include('customer.partials._order-modal')
   @endif
+  @include('layouts.notify')
 </body>
 
 </html>

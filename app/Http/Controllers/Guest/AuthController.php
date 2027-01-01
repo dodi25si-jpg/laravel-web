@@ -56,6 +56,14 @@ class AuthController extends Controller
      */
     public function redirectToGoogle()
     {
+        // Samakan alamat dengan GOOGLE_REDIRECT_URL (127.0.0.1 vs localhost membuat sesi hilang)
+        $url = parse_url((string) config('services.google.redirect'));
+        $host = ($url['host'] ?? '').(isset($url['port']) ? ':'.$url['port'] : '');
+
+        if (isset($url['host']) && request()->getHttpHost() !== $host) {
+            return redirect()->away($url['scheme'].'://'.$host.'/auth/redirect-google');
+        }
+
         return Socialite::driver('google')->redirect();
     }
 
@@ -96,6 +104,13 @@ class AuthController extends Controller
 
             // Email dari Google sudah diverifikasi oleh Google
             $user->forceFill(['email_verified_at' => now()])->save();
+
+            // Kirim email berisi tautan untuk membuat password sendiri
+            try {
+                $user->notify(new WelcomeUser(Password::createToken($user)));
+            } catch (\Throwable $e) {
+                report($e);
+            }
         }
 
         Auth::login($user, true);
@@ -140,7 +155,7 @@ class AuthController extends Controller
             'name.required' => 'Nama wajib diisi.',
             'email.required' => 'Email wajib diisi.',
             'email.email' => 'Format email tidak valid.',
-            'email.unique' => 'Email sudah terdaftar.',
+            'email.unique' => 'Email sudah terdaftar. Masuk dengan Google atau pakai Lupa Password.',
             'password.required' => 'Password wajib diisi.',
             'password.min' => 'Password minimal 8 karakter.',
             'password.confirmed' => 'Konfirmasi password tidak sama dengan password.',

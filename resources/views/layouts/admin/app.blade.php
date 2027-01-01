@@ -50,6 +50,7 @@
   {{-- start js --}}
   @include('layouts.admin.js')
   {{-- end js --}}
+  @include('layouts.notify')
 </body>
 
 </html>

@@ -66,8 +66,16 @@ Route::middleware('guest')->group(function () {
     // Lupa & reset password
     Route::get('/forgot-password', [PasswordResetController::class, 'showForgotForm'])->name('password.request');
     Route::post('/forgot-password', [PasswordResetController::class, 'sendResetLink'])->middleware('throttle:5,1')->name('password.email');
-    Route::get('/reset-password/{token}', [PasswordResetController::class, 'showResetForm'])->name('password.reset');
-    Route::post('/reset-password', [PasswordResetController::class, 'reset'])->name('password.update');
+});
+
+// Reset password: boleh dibuka walau masih login (tautan dari email)
+Route::get('/reset-password/{token}', [PasswordResetController::class, 'showResetForm'])->name('password.reset');
+Route::post('/reset-password', [PasswordResetController::class, 'reset'])->name('password.update');
+
+// Profil, kirim tautan ganti password, dan cek notifikasi
+Route::middleware('auth')->group(function () {
+    Route::post('/profil/password-link', [\App\Http\Controllers\Customer\ProfileController::class, 'passwordLink'])->middleware('throttle:3,1')->name('profile.password-link');
+    Route::get('/notifikasi/pesanan', \App\Http\Controllers\OrderFeedController::class)->name('orders.feed');
 });
 
 // Logout hanya untuk yang sudah login
@@ -100,6 +108,9 @@ Route::middleware(['auth', 'role:customer'])->group(function () {
     Route::get('/pesanan-saya', [CustomerOrderController::class, 'index'])->name('customer.orders');
     Route::post('/pesan', [CustomerOrderController::class, 'store'])->name('customer.order.store');
     Route::patch('/pesanan-saya/{id}/batal', [CustomerOrderController::class, 'cancel'])->name('customer.order.cancel');
+
+    Route::get('/profil-saya', [\App\Http\Controllers\Customer\ProfileController::class, 'edit'])->name('customer.profile');
+    Route::put('/profil-saya', [\App\Http\Controllers\Customer\ProfileController::class, 'update'])->name('customer.profile.save');
 
     Route::post('/ulasan', [CustomerReviewController::class, 'store'])->name('customer.review.store');
 });

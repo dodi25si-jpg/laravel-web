@@ -45,6 +45,7 @@
         <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-4 p-2">
           <li class="px-3 py-2 small text-muted">{{ auth()->user()->email }}</li>
           <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item rounded-3" href="{{ route('customer.profile') }}"><i class="bi bi-person-circle me-2"></i> Profil Saya</a></li>
           <li>
             <form action="{{ route('logout') }}" method="POST">
               @csrf

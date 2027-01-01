@@ -76,10 +76,22 @@ class PasswordResetController extends Controller
                 ])->save();
 
                 event(new PasswordReset($user));
+
+                try {
+                    $user->notify(new \App\Notifications\PasswordChanged);
+                } catch (\Throwable $e) {
+                    report($e);
+                }
             }
         );
 
         if ($status === Password::PASSWORD_RESET) {
+            if (auth()->check()) {
+                auth()->logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+            }
+
             return redirect()->route('auth')
                 ->with('success', 'Password berhasil direset. Silakan login dengan password baru.');
         }
